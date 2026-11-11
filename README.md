@@ -23,21 +23,33 @@ ocd-live/
 
 ## Démarrer en local (Windows / XAMPP ou autre)
 
-Prérequis : PHP 8.3 avec les extensions `intl`, `pdo_sqlite` (ou `pdo_mysql` / `pdo_pgsql`), `gd`, `zip` ; Composer.
+Prérequis : PHP 8.3 avec les extensions `intl`, `pdo_mysql`, `gd`, `zip` ; Composer ; MySQL / MariaDB
+(celui de XAMPP convient : MariaDB 10.4+).
+
+Créer la base et son utilisateur (console MySQL ou phpMyAdmin) :
+
+```sql
+CREATE DATABASE ocdlive CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'ocdlive'@'localhost' IDENTIFIED BY 'un-mot-de-passe-solide';
+GRANT ALL PRIVILEGES ON ocdlive.* TO 'ocdlive'@'localhost';
+```
 
 ```bash
 cd backend
 composer install
-cp .env.example .env            # puis renseigner les numéros, e-mails…
+cp .env.example .env            # renseigner DB_PASSWORD, puis les numéros, e-mails…
 php artisan key:generate
 php artisan migrate --seed      # formules, horaires du studio, compte admin (mot de passe affiché)
 php artisan db:seed --class=DemoSeeder   # facultatif : réservations de démonstration
 php artisan serve
 ```
 
+Sans MySQL sous la main, `DB_CONNECTION=sqlite` fonctionne aussi (fichier `database/database.sqlite`).
+
 - Site : http://127.0.0.1:8000
 - Administration : http://127.0.0.1:8000/admin
-- Tests : `php artisan test`
+- Tests : `php artisan test` (SQLite en mémoire, aucune base à préparer). Pour les rejouer sur MySQL / MariaDB,
+  créer une base `ocdlive_test` et lancer les tests avec `DB_CONNECTION=mariadb DB_DATABASE=ocdlive_test` dans l’environnement.
 
 En local, les e-mails sont écrits dans `storage/logs/laravel.log` et les messages WhatsApp
 sont journalisés tant que `WHATSAPP_ENABLED=false`.
