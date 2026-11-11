@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile()
             ->brandName('OCD Live · Régie')
             ->brandLogo(asset('images/brand/logo-ocd-live.svg'))
             ->darkModeBrandLogo(asset('images/brand/logo-ocd-live-white.svg'))
