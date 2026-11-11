@@ -1,0 +1,21 @@
+{
+    "name": "OCD Live — Télé-achat en direct",
+    "short_name": "OCD Live",
+    "description": "Réservez votre live de 1 h 30 au studio de Lomé ou à distance.",
+    "lang": "fr",
+    "start_url": "/?source=pwa",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#051821",
+    "theme_color": "#F58800",
+    "icons": [
+        { "src": "/images/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/images/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "/images/brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Réserver un live", "url": "/reserver", "icons": [{ "src": "/images/brand/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Mon espace", "url": "/mon-espace", "icons": [{ "src": "/images/brand/icon-192.png", "sizes": "192x192" }] }
+    ]
+}

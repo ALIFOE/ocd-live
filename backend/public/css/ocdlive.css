@@ -1,0 +1,215 @@
+/*
+ * OCD Live — compléments au thème Audicast.
+ * Aucune nouvelle charte : uniquement les variables, polices et composants du gabarit
+ * (--theme-color, --title-color, --secondary-color, Barlow Condensed, boutons « pilule »).
+ */
+
+/* ------------------------------------------------------- Angles droits sur les cartes */
+.package-style1,.package-style1 .package-label,
+.podcast-style4,.podcast-style4 .podcast-img,
+.podcast-style5,.podcast-style5 .podcast-img,
+.podcast-style6,.podcast-style6 .podcast-img,
+.podcast-style7 .podcast-inner,.podcast-style7 .podcast-img,
+.blog-style3 .blog-inner,.blog-style3 .blog-img,
+.testi-wrap1,.media-style3,.media-style3 .media-icon,
+.countdown-style1 .countdown-item,
+.woocommerce-checkout-payment .payment_box,
+.map-v1,.map-v1 iframe,
+.ocd-box,.ocd-video,.alert{border-radius:0 !important}
+
+/* ------------------------------------------------------------------ Logo officiel */
+.ocd-logo{display:block;width:auto;max-width:none;height:62px}
+.header-logo .ocd-logo{height:66px}
+.mobile-logo .ocd-logo{height:64px;margin:0 auto}
+.footer-logo .ocd-logo{height:72px}
+@media (max-width:575px){.header-logo .ocd-logo{height:50px}}
+
+/* ------------------------------------- Intro : le logo se dessine puis s'ouvre sur le site */
+.ocd-intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;display:flex;align-items:center;justify-content:center;animation:ocdIntroFailsafe 0s linear 9s forwards}
+.ocd-intro.is-playing,.ocd-intro.is-static{animation:none}
+.ocd-no-intro .ocd-intro{display:none}
+.ocd-intro-panel{position:absolute;left:0;right:0;height:50.5%;background-color:var(--title-color);transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.ocd-intro-panel.is-top{top:0}
+.ocd-intro-panel.is-bottom{bottom:0}
+.ocd-intro-content{position:relative;z-index:2;text-align:center;padding:0 15px;transition:transform 1s cubic-bezier(.77,0,.18,1),opacity .7s ease}
+.ocd-intro-content:before{content:"";position:absolute;left:50%;top:42%;width:min(980px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(242,106,4,.2),rgba(242,106,4,0));opacity:0;pointer-events:none;z-index:-1}
+.ocd-intro-logo{display:block;width:min(540px,78vw);height:auto;margin:0 auto;overflow:visible}
+.ocdi-pen{fill:none;stroke:#fff;stroke-dasharray:100 200;stroke-dashoffset:100}
+.ocdi-shade{opacity:0}
+.ocdi-shine{transform:translateX(-40px)}
+.ocdi-letter{transform:translateY(150px)}
+.ocdi-dot{transform:scale(0);transform-box:fill-box;transform-origin:center}
+.ocdi-pulse{opacity:0;transform-box:fill-box;transform-origin:center}
+.ocd-intro-tagline{color:rgba(255,255,255,.75);font-family:var(--title-font);font-weight:600;letter-spacing:.35em;text-transform:uppercase;font-size:18px;margin:30px 0 0;opacity:0}
+.ocd-intro-skip{position:absolute;right:30px;bottom:30px;z-index:3;opacity:0}
+.ocd-intro.is-playing .ocd-intro-content:before{animation:ocdiGlow 1.6s ease .1s both}
+.ocd-intro.is-playing .ocdi-shade{animation:ocdiGlow .6s ease 1.25s both}
+.ocd-intro.is-playing .ocdi-shine{animation:ocdiShine 1s cubic-bezier(.45,0,.2,1) 1.75s both}
+.ocd-intro.is-playing .ocdi-letter{animation:ocdiRise .8s cubic-bezier(.2,.9,.25,1.1) 1.45s both}
+.ocd-intro.is-playing .ocdi-letter:nth-child(2){animation-delay:1.52s}
+.ocd-intro.is-playing .ocdi-letter:nth-child(3){animation-delay:1.59s}
+.ocd-intro.is-playing .ocdi-letter:nth-child(4){animation-delay:1.66s}
+.ocd-intro.is-playing .ocdi-dot{animation:ocdiPop .55s cubic-bezier(.34,1.56,.64,1) 1.95s both}
+.ocd-intro.is-playing .ocdi-pulse{animation:ocdiPulse 1.4s ease-out 2.3s infinite}
+.ocd-intro.is-playing .ocd-intro-tagline{animation:ocdFade .7s ease 2.1s both}
+.ocd-intro.is-playing .ocd-intro-skip{animation:ocdFade .4s ease .6s both}
+.ocd-intro.is-static .ocdi-letter,.ocd-intro.is-static .ocdi-dot{transform:none}
+.ocd-intro.is-static .ocdi-shade,.ocd-intro.is-static .ocd-intro-content:before,.ocd-intro.is-static .ocd-intro-tagline,.ocd-intro.is-static .ocd-intro-skip{opacity:1}
+.ocd-intro.is-open{pointer-events:none}
+.ocd-intro.is-open .is-top{transform:translateY(-100%)}
+.ocd-intro.is-open .is-bottom{transform:translateY(100%)}
+.ocd-intro.is-open .ocd-intro-content{transform:scale(1.5);opacity:0}
+.ocd-intro.is-open .ocd-intro-skip{animation:none;opacity:0}
+.ocd-intro.is-done{display:none}
+html.ocd-lock,html.ocd-lock body{overflow:hidden}
+@media (max-width:575px){.ocd-intro-tagline{font-size:14px;letter-spacing:.28em;margin-top:22px}.ocd-intro-skip{right:15px;bottom:20px}}
+@keyframes ocdFade{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes ocdiGlow{0%{opacity:0}100%{opacity:1}}
+@keyframes ocdiShine{0%{transform:translateX(-40px)}100%{transform:translateX(900px)}}
+@keyframes ocdiRise{0%{transform:translateY(150px)}100%{transform:none}}
+@keyframes ocdiPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes ocdiPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes ocdIntroFailsafe{to{visibility:hidden;pointer-events:none}}
+
+/* ------------------------------- Les deux choix (même ouverture que la recherche du gabarit) */
+.ocd-choice{position:fixed;top:0;left:50%;background-color:rgba(0,0,0,.95);height:0;width:0;overflow:hidden;z-index:99999;opacity:0;visibility:hidden;border-radius:50%;transform:translateX(-50%);transition:all ease .4s}
+.ocd-choice.show{opacity:1;visibility:visible;width:100.1%;height:100%;border-radius:0;overflow-y:auto}
+.ocd-choice-close{width:60px;height:60px;line-height:60px;position:absolute;top:40px;right:40px;z-index:2;border:none;background-color:var(--theme-color);color:var(--white-color);font-size:30px;border-radius:50%;transition:all ease .4s}
+.ocd-choice-close:hover{background-color:var(--secondary-color)}
+.ocd-choice-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:100px 0 30px;transform:scale(0);transition:transform ease .4s}
+.ocd-choice.show .ocd-choice-inner{transition-delay:.5s;transform:scale(1)}
+.ocd-choice .title-area{margin-bottom:35px}
+.ocd-choice-skip{display:inline-block;margin-top:10px;color:rgba(255,255,255,.7);font-family:var(--title-font);font-size:18px;text-decoration:underline;background:none;border:none}
+.ocd-choice-skip:hover{color:var(--theme-color)}
+.ocd-choice-card{margin-bottom:20px;overflow:hidden}
+.ocd-choice-card .podcast-img img{width:100%;height:min(50vh,430px);object-fit:cover;transition:transform ease .6s}
+.ocd-choice-card:hover .podcast-img img{transform:scale(1.06)}
+.ocd-choice-card .podcast-content{padding:35px}
+.ocd-choice-card .podcast-episode{margin-bottom:12px}
+.ocd-choice-card .podcast-title{margin:10px 0 22px}
+@media (max-width:767px){
+    .ocd-choice-close{top:20px;right:20px;width:46px;height:46px;line-height:46px;font-size:22px}
+    .ocd-choice-inner{padding-top:75px}
+    .ocd-choice .title-area{margin-bottom:20px}
+    .ocd-choice .sec-title{font-size:28px}
+    .ocd-choice-card{margin-bottom:12px}
+    .ocd-choice-card .podcast-img img{height:27vh}
+    .ocd-choice-card .podcast-content{padding:16px 18px}
+    .ocd-choice-card .podcast-meta{display:none}
+    .ocd-choice-card .podcast-title{font-size:30px;margin:6px 0 12px}
+}
+
+/* Formules (cartes du gabarit, prix en FCFA) */
+.ocd-pack{position:relative}
+.ocd-pack .package-price{font-size:50px}
+.ocd-pack .package-price .duration{font-size:20px}
+.ocd-pack .package-label small{opacity:.8}
+.ocd-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);display:inline-block;background-color:var(--theme-color);color:var(--white-color);font-family:var(--title-font);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.05em;padding:7px 14px;border-radius:9999px;line-height:1}
+@media (max-width:1199px){.ocd-pack .package-price{font-size:44px}}
+
+/* ------------------------------------------------------- Lancement : compte à rebours */
+.ocd-launch .countdown-style1,.ocd-hold .countdown-style1{text-align:left}
+.ocd-launch .countdown-area{max-width:560px;margin-bottom:40px}
+.ocd-launch .countdown-number{color:var(--white-color);font-size:56px}
+.ocd-launch .countdown-label{color:rgba(255,255,255,.8);font-size:18px}
+.ocd-launch .countdown-item{padding:22px 10px}
+@media (max-width:575px){.ocd-launch .countdown-number{font-size:30px}.ocd-launch .countdown-label{font-size:12px}.ocd-launch .countdown-item{padding:14px 6px}}
+
+/* --------------------------------------------------- Formulaire de réservation */
+.ocd-form h2.h4{margin:10px 0 20px}
+.ocd-form .form-group{margin-bottom:20px}
+.ocd-form .form-group>label{font-family:var(--title-font);font-weight:600;color:var(--title-color);margin:0 0 8px 20px;display:block;line-height:1}
+.ocd-form textarea.form-control{min-height:120px}
+.ocd-form .form-select{padding-right:45px}
+.ocd-form .form-select:disabled{background-color:var(--smoke-color);cursor:not-allowed}
+.form-style2 .is-invalid,.ocd-form .is-invalid{border-color:var(--error-color) !important}
+.ocd-form .custom-checkbox{margin-bottom:10px}
+.ocd-form .custom-checkbox label{margin:0;font-family:var(--body-font);font-weight:400;color:var(--body-color);line-height:1.6}
+.ocd-form .custom-checkbox input.is-invalid~label:before{border-color:var(--error-color)}
+.ocd-form .cart_table td{line-height:1.4}
+.ocd-form .cart_table .amount{font-family:var(--title-font);font-size:26px;color:var(--theme-color)}
+.ocd-field-error{color:var(--error-color);font-size:14px;line-height:1.3;margin:6px 0 0 20px}
+
+.ocd-box{background-color:var(--smoke-color);padding:40px}
+.ocd-box-white{background-color:var(--white-color);border:1px solid var(--border-color)}
+@media (max-width:575px){.ocd-box{padding:25px 18px}}
+.ocd-sum{list-style:none;margin:0;padding:0}
+.ocd-sum li{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--border-color);line-height:1.3}
+.ocd-sum li span{color:var(--body-color)}
+.ocd-sum li strong{font-family:var(--title-font);font-weight:600;color:var(--title-color);text-align:right}
+.ocd-sum-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px}
+.ocd-sum-total span{font-family:var(--title-font);font-size:22px;font-weight:600;color:var(--title-color)}
+.ocd-sum-total strong{font-family:var(--title-font);font-size:34px;font-weight:600;color:var(--theme-color)}
+.ocd-sticky{position:sticky;top:30px}
+.ocd-note{font-size:14px;line-height:1.6;margin:18px 0 0}
+
+/* ------------------------------------------------------------ Suivi & paiement */
+.ocd-steps.tabnav-style1{margin-bottom:45px;flex-wrap:wrap;gap:12px}
+.ocd-steps .nav-link{cursor:default;opacity:.45;padding:15px 28px}
+.ocd-steps .nav-link.is-done{opacity:1;background-color:var(--secondary-color)}
+.ocd-steps .nav-link.active{opacity:1;background-color:var(--theme-color)}
+.ocd-steps .nav-link .n{display:inline-block;margin-right:6px}
+@media (max-width:767px){.ocd-steps .nav-link{padding:12px 16px;font-size:13px}.ocd-steps .nav-link:not(.active) .t{display:none}.ocd-steps .nav-link .n{margin-right:0}}
+.ocd-status{display:inline-block;font-family:var(--title-font);font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:14px;line-height:1;padding:8px 16px;border-radius:9999px;background-color:var(--smoke-color);color:var(--title-color)}
+.status-pending-payment,.status-payment-submitted{background-color:#fff1dc;color:#b06000}
+.status-to-validate{background-color:#e2f0f0;color:var(--secondary-color)}
+.status-confirmed,.status-ready{background-color:#e3f4e8;color:#1d7a33}
+.status-live{background-color:var(--theme-color);color:var(--white-color)}
+.status-refused{background-color:#fde8ea;color:var(--error-color)}
+.status-completed,.status-cancelled,.status-expired{background-color:var(--smoke-color);color:var(--body-color)}
+.ocd-state.media-style3{margin-bottom:25px}
+.ocd-state .media-icon{font-size:26px}
+.ocd-state .media-text{line-height:1.6}
+.ocd-state.is-success .media-icon{color:var(--success-color)}
+.ocd-state.is-live .media-icon{color:var(--error-color)}
+@media (max-width:767px){.ocd-state.media-style3{display:flex;text-align:left;padding:10px}.ocd-state .media-icon{margin:0 15px 0 0;flex:0 0 60px;width:60px;height:60px;line-height:60px}}
+.ocd-hold{margin-bottom:30px}
+.ocd-hold .countdown-area{max-width:320px}
+.ocd-hold .countdown-item{padding:14px 10px}
+.ocd-hold .countdown-number{font-size:44px}
+.ocd-hold .countdown-label{font-size:16px}
+.ocd-hold.is-urgent .countdown-item{border-color:var(--error-color)}
+.ocd-hold.is-urgent .countdown-number{color:var(--error-color)}
+.ocd-momo{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.ocd-momo-number{font-family:var(--title-font);font-size:28px;font-weight:600;color:var(--title-color)}
+.ocd-copy.vs-btn{height:auto;line-height:1;padding:9px 18px;font-size:13px;margin:0;border:none}
+.woocommerce-checkout-payment .payment_box{padding:15px 20px;margin-bottom:15px}
+.ocd-link{background:none;border:none;padding:0;color:var(--theme-color);font-family:var(--title-font);font-weight:600;font-size:16px;text-decoration:underline}
+.ocd-link:hover{color:var(--title-color)}
+.ocd-checklist{margin-bottom:20px}
+.ocd-checklist ul{margin-bottom:10px}
+
+/* --------------------------------------------------------- Test de connexion */
+.ocd-video{position:relative;background-color:var(--title-color);overflow:hidden;aspect-ratio:16/9}
+.ocd-video video{width:100%;height:100%;object-fit:cover;display:block}
+.ocd-video-ph{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,.6);font-family:var(--title-font);font-size:18px}
+.ocd-video-ph i{font-size:40px}
+.ocd-meter{height:10px;background-color:var(--white-color);border-radius:9999px;overflow:hidden;margin-top:15px}
+.ocd-meter div{height:100%;width:0;background-color:var(--theme-color);transition:width .1s}
+.ocd-tests{list-style:none;padding:0;margin:25px 0}
+.ocd-tests li{padding:12px 0;border-bottom:1px solid var(--border-color);font-family:var(--title-font);font-size:19px;color:var(--title-color);line-height:1.2}
+.ocd-tests li i{width:28px;color:#bdbdbd}
+.ocd-tests li.is-ok i{color:var(--success-color)}
+.ocd-tests li.is-ko i{color:var(--error-color)}
+.ocd-tests li.is-run i{color:var(--theme-color)}
+
+/* --------------------------------------------------------------- Divers */
+.ocd-flash{position:relative;z-index:5;margin:25px auto 0}
+.alert{padding:16px 22px;line-height:1.5}
+.ocd-wa{position:fixed;left:25px;bottom:25px;z-index:96;width:56px;height:56px;line-height:56px;text-align:center;border-radius:50%;background-color:#25d366;color:var(--white-color);font-size:30px;box-shadow:0 10px 25px rgba(0,0,0,.2);transition:all ease .4s}
+.ocd-wa:hover{color:var(--white-color);transform:scale(1.08)}
+.ocd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ocd-prose{max-width:860px;margin:0 auto}
+.ocd-prose h2{font-size:32px;margin:40px 0 15px}
+.ocd-prose ul{padding-left:20px}
+.ocd-prose li{margin-bottom:8px}
+.ocd-tiktok{display:inline-block;width:1em;height:1em;vertical-align:-.125em;fill:currentColor}
+.header-btn a.icon-btn{margin-right:25px;vertical-align:middle}
+.sidemenu-content .vs-btn{width:100%;text-align:center;margin:0 0 12px}
+.hero-layout3 .hero-img{text-align:center}
+.media-style1 .play-btn{flex:0 0 auto}
+.podcast-style7 .podcast-content .vs-btn{margin-right:0}
+.tabnav-style1.justify-content-start .nav-link{padding:14px 26px}
+.vs-error-wrapper .error-title{font-size:90px}
+@media (max-width:767px){.podcast-style7 .podcast-author{display:none}.podcast-style7 .podcast-episode{display:none}}
+@media (prefers-reduced-motion:reduce){.ocd-intro *{animation:none !important;transition:none !important}}
