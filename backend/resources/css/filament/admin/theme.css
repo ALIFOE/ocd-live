@@ -1,0 +1,193 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ============================================================
+   Thème « AdminBite » pour la régie OCD Live
+   Repris du gabarit AdminBite (themedesigner.in) :
+   - Montserrat, interface compacte et nette
+   - barre latérale et barre du haut sombres (#333d54)
+   - accent violet #7460ee, accents info/succès/alerte/danger
+   - cartes blanches bordées #e9ecef, coins presque carrés (2px)
+   ============================================================ */
+
+:root {
+    --ab-dark: #333d54; /* fond sidebar + topbar (skin5 AdminBite) */
+    --ab-dark-hover: rgba(255, 255, 255, 0.06);
+    --ab-sidebar-link: #a7b1cb; /* liens de menu au repos */
+    --ab-sidebar-muted: rgba(255, 255, 255, 0.45); /* intitulés de groupes */
+    --ab-border: #e9ecef; /* bordure des cartes (clair) */
+    --ab-radius: 2px; /* coins AdminBite */
+}
+
+/* ------------------------------------------------------------
+   Barre latérale sombre
+   ------------------------------------------------------------ */
+.fi-sidebar,
+.fi-sidebar-header-ctn,
+.fi-sidebar-header {
+    background-color: var(--ab-dark) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none;
+}
+
+/* Logo : toujours la version blanche sur fond sombre */
+.fi-sidebar .fi-logo-light,
+.fi-topbar .fi-logo-light,
+.fi-topbar-ctn .fi-logo-light {
+    display: none;
+}
+
+.fi-sidebar .fi-logo-dark,
+.fi-topbar .fi-logo-dark,
+.fi-topbar-ctn .fi-logo-dark {
+    display: flex;
+}
+
+/* Intitulés de groupes (RÉSERVATIONS, CATALOGUE…) façon nav-small-cap */
+.fi-sidebar-group-label {
+    color: var(--ab-sidebar-muted) !important;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar-group-collapse-btn,
+.fi-sidebar-group-btn {
+    color: var(--ab-sidebar-muted) !important;
+}
+
+/* Liens du menu */
+.fi-sidebar-item-btn {
+    border-radius: var(--ab-radius);
+    color: var(--ab-sidebar-link) !important;
+}
+
+.fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: var(--ab-sidebar-link) !important;
+}
+
+/* Les libellés héritent de la couleur du lien (repos, survol, actif) */
+.fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: inherit !important;
+}
+
+.fi-sidebar-item-btn:hover {
+    background-color: var(--ab-dark-hover) !important;
+    color: #fff !important;
+}
+
+.fi-sidebar-item-btn:hover .fi-sidebar-item-icon {
+    color: #fff !important;
+}
+
+/* Élément actif : violet AdminBite */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item-btn.fi-active {
+    background-color: #7460ee !important;
+    color: #fff !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon,
+.fi-sidebar-item-btn.fi-active .fi-sidebar-item-icon {
+    color: #fff !important;
+}
+
+/* Badges et cloche de notifications dans la sidebar */
+.fi-sidebar-database-notifications-btn {
+    color: var(--ab-sidebar-link) !important;
+}
+
+.fi-sidebar-database-notifications-btn:hover {
+    background-color: var(--ab-dark-hover) !important;
+    color: #fff !important;
+}
+
+/* Bouton réduire/fermer la sidebar */
+.fi-sidebar .fi-icon-btn,
+.fi-sidebar-close-collapse-sidebar-btn,
+.fi-layout-sidebar-toggle-btn {
+    color: var(--ab-sidebar-link);
+}
+
+.fi-sidebar .fi-icon-btn:hover {
+    color: #fff;
+}
+
+/* ------------------------------------------------------------
+   Barre du haut sombre assortie
+   ------------------------------------------------------------ */
+.fi-topbar-ctn,
+.fi-topbar {
+    background-color: var(--ab-dark) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 1px 0 20px rgba(0, 0, 0, 0.08);
+}
+
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-topbar-open-sidebar-btn,
+.fi-topbar .fi-topbar-close-sidebar-btn,
+.fi-topbar .fi-dropdown-trigger-btn {
+    color: #cfd6e4 !important;
+}
+
+.fi-topbar .fi-icon-btn:hover,
+.fi-topbar .fi-dropdown-trigger-btn:hover {
+    color: #fff !important;
+}
+
+/* ------------------------------------------------------------
+   Contenu clair, cartes AdminBite
+   ------------------------------------------------------------ */
+.fi-body {
+    font-weight: 400;
+}
+
+:where(html:not(.dark)) .fi-body {
+    background-color: #f5f7fa;
+}
+
+.fi-header-heading {
+    font-weight: 600;
+}
+
+/* Cartes : blanches, bordées, coins presque carrés, sans grande ombre */
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-fo-tabs,
+.fi-tabs {
+    border-radius: var(--ab-radius);
+    box-shadow: none;
+}
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border: 1px solid var(--ab-border);
+}
+
+.dark .fi-section,
+.dark .fi-ta-ctn,
+.dark .fi-wi-stats-overview-stat {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------------------------------------
+   Boutons, champs, badges : coins AdminBite
+   ------------------------------------------------------------ */
+.fi-btn,
+.fi-input-wrp,
+.fi-badge,
+.fi-dropdown-panel,
+.fi-modal-box,
+.fi-fo-file-upload .filepond--panel-root {
+    border-radius: var(--ab-radius);
+}
+
+/* Les avatars restent ronds (user-pic AdminBite) */
+.fi-avatar {
+    border-radius: 9999px;
+}

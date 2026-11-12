@@ -37,9 +37,16 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('3rem')
             ->favicon(asset('images/brand/favicon.svg'))
             ->colors([
-                'primary' => Color::hex('#F58800'),
-                'gray' => Color::Zinc,
+                // Palette du gabarit AdminBite (themedesigner.in)
+                'primary' => Color::hex('#7460ee'),
+                'info' => Color::hex('#4798e8'),
+                'success' => Color::hex('#22c6ab'),
+                'warning' => Color::hex('#ffbc34'),
+                'danger' => Color::hex('#ef6e6e'),
+                'gray' => Color::Slate,
             ])
+            ->font('Montserrat')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->navigationGroups(['Réservations', 'Catalogue', 'Studio', 'Clients'])
             ->navigationItems([
                 NavigationItem::make('Voir le site')
