@@ -232,6 +232,35 @@ php artisan filament:optimize
 
 Penser à redémarrer/attendre la tâche cron du worker (elle reprend automatiquement) après une mise à jour.
 
+## 12. Cas vécu : sous-domaine dans le dossier du domaine principal
+
+Sur Hostinger, un sous-domaine (`eglise.hezouwe.com`) peut être créé dans
+`/home/uXXXXXXXX/domains/hezouwe.com/public_html/eglise`. Le code Laravel est alors déposé
+directement dans ce dossier, avec à sa racine ce `.htaccess` (modèle : `deploy/hostinger/.htaccess`) :
+
+```apache
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Laisser passer les vérifications SSL (Let's Encrypt / AutoSSL Hostinger)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^(\.env.*|composer\.(json|lock)|artisan|package(-lock)?\.json|phpunit\.xml|.*\.(sql|sqlite|log|sh|bak))$">
+    Require all denied
+</FilesMatch>
+```
+
+Points relevés lors du déploiement réel :
+
+- `exec()` est désactivé en PHP CLI sur Hostinger : `php artisan storage:link` échoue. Créer le lien à la main :
+  `ln -sfn ../storage/app/public public/storage`.
+- Pas de commande `crontab` en SSH : les deux tâches cron se créent uniquement dans hPanel → **Advanced → Cron Jobs**.
+- Créer `.well-known/acme-challenge/` dans le dossier du site pour que Hostinger puisse valider le certificat SSL.
+
 ## Dépannage rapide
 
 | Symptôme | Piste |

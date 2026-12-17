@@ -1,0 +1,16 @@
+# À placer à la racine du dossier du sous-domaine Hostinger (ex. domains/hezouwe.com/public_html/eglise/.htaccess)
+# Le code Laravel complet vit dans ce dossier ; seul public/ est réellement servi.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Laisser passer les vérifications SSL (Let's Encrypt / AutoSSL Hostinger)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Ceinture et bretelles : fichiers sensibles refusés même si la réécriture était désactivée
+<FilesMatch "^(\.env.*|composer\.(json|lock)|artisan|package(-lock)?\.json|phpunit\.xml|.*\.(sql|sqlite|log|sh|bak))$">
+    Require all denied
+</FilesMatch>
