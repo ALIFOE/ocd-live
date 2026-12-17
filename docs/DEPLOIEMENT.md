@@ -2,7 +2,8 @@
 
 Cible recommandée : un VPS (Europe, 2 vCPU / 4 Go) sous Ubuntu 24.04, géré avec Laravel Forge ou Coolify,
 ou à la main avec la recette ci-dessous. Pour un **hébergement mutualisé cPanel**, voir
-[`DEPLOIEMENT-CPANEL.md`](DEPLOIEMENT-CPANEL.md).
+[`DEPLOIEMENT-CPANEL.md`](DEPLOIEMENT-CPANEL.md). Pour **Hostinger (hPanel, sous-domaine)**, voir
+[`DEPLOIEMENT-HOSTINGER.md`](DEPLOIEMENT-HOSTINGER.md).
 
 ## Pile
 

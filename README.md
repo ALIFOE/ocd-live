@@ -28,7 +28,8 @@ ocd-live/
 ├── docs/
 │   ├── API.md                  contrat de l’API pour l’application mobile
 │   ├── DEPLOIEMENT.md          mise en production (VPS, file d’attente, cron, sauvegardes)
-│   └── DEPLOIEMENT-CPANEL.md   mise en production sur hébergement mutualisé cPanel
+│   ├── DEPLOIEMENT-CPANEL.md   mise en production sur hébergement mutualisé cPanel
+│   └── DEPLOIEMENT-HOSTINGER.md   mise en production sur Hostinger (sous-domaine, hPanel)
 └── mobile/           (à venir) application Flutter iOS + Android
 ```
 

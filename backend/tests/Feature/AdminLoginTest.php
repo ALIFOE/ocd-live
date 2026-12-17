@@ -42,6 +42,14 @@ class AdminLoginTest extends TestCase
         $this->assertAuthenticatedAs($admin);
     }
 
+    public function test_admin_dashboard_renders_for_staff(): void
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+
+        // Vérifie aussi que les assets compilés du thème (public/build) sont bien livrés.
+        $this->actingAs($admin)->get('/admin')->assertOk();
+    }
+
     public function test_a_vendor_cannot_enter_the_back_office(): void
     {
         User::factory()->create(['email' => 'ama@example.com', 'role' => UserRole::Vendor]);

@@ -14,7 +14,7 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# public/build est versionné : nécessaire sur les hébergements mutualisés sans Node.js (Hostinger, cPanel)
 /public/css/filament
 /public/fonts-manifest.dev.json
 /public/fonts/filament
