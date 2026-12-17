@@ -27,7 +27,8 @@ ocd-live/
 │   └── tests/Feature           tests du parcours complet
 ├── docs/
 │   ├── API.md                  contrat de l’API pour l’application mobile
-│   └── DEPLOIEMENT.md          mise en production (VPS, file d’attente, cron, sauvegardes)
+│   ├── DEPLOIEMENT.md          mise en production (VPS, file d’attente, cron, sauvegardes)
+│   └── DEPLOIEMENT-CPANEL.md   mise en production sur hébergement mutualisé cPanel
 └── mobile/           (à venir) application Flutter iOS + Android
 ```
 
