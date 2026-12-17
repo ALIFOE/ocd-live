@@ -232,10 +232,12 @@ php artisan filament:optimize
 
 Penser à redémarrer/attendre la tâche cron du worker (elle reprend automatiquement) après une mise à jour.
 
-## 12. Cas vécu : sous-domaine dans le dossier du domaine principal
+## 12. Cas vécu : sous-domaine dédié (`ebs.hezouwe.com`)
 
-Sur Hostinger, un sous-domaine (`eglise.hezouwe.com`) peut être créé dans
-`/home/uXXXXXXXX/domains/hezouwe.com/public_html/eglise`. Le code Laravel est alors déposé
+Le site officiel est servi sur le sous-domaine **`ebs.hezouwe.com`**. Le domaine doit être
+ajouté dans hPanel (Websites → `ebs.hezouwe.com`) pour qu'il soit rattaché à l'hébergement.
+Le code Laravel est alors déposé dans
+`/home/u920095541/domains/ebs.hezouwe.com/public_html/eglise`. Le code Laravel est déposé
 directement dans ce dossier, avec à sa racine ce `.htaccess` (modèle : `deploy/hostinger/.htaccess`) :
 
 ```apache
