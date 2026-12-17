@@ -1,13 +1,13 @@
-{{-- Formulaire de connexion régie : copie personnalisée de la boîte de auth/login (gabarit Audicast). --}}
+{{-- Formulaire de connexion à l’administration : copie personnalisée de la boîte de auth/login (gabarit Audicast). --}}
 <div class="vs-checkout-wrapper space">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-6 col-md-9">
                 <div class="ocd-box">
                     <div class="title-area mb-4">
-                        <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Bovann Group · House of Challenge</span>
-                        <h2 class="sec-title h3 mb-2">Connectez-vous à la régie</h2>
-                        <p class="mb-0">Réservations, paiements, formules et planning du studio.</p>
+                        <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Église Baptiste SHALOM · Association AGAPE</span>
+                        <h2 class="sec-title h3 mb-2">Connectez-vous à l’administration</h2>
+                        <p class="mb-0">Inscriptions, paiements, formules et événements de l’église.</p>
                     </div>
 
                     <form wire:submit="authenticate" class="ocd-form">

@@ -73,7 +73,7 @@ class BookingController extends Controller
             );
         } catch (SlotUnavailableException) {
             return back()->withInput()->withErrors([
-                'payer_reference' => 'Le délai de paiement est dépassé et le créneau a été repris. Si vous avez déjà payé, écrivez-nous sur WhatsApp avec votre référence : nous vous recréditons la séance.',
+                'payer_reference' => 'Le délai de paiement est dépassé et la place a été reprise. Si vous avez déjà payé, écrivez-nous sur WhatsApp avec votre référence : nous vous recréditons votre inscription.',
             ]);
         }
 
@@ -86,7 +86,7 @@ class BookingController extends Controller
         $gateway = $booking->payment ? app(PaymentManager::class)->driver($booking->payment->provider) : null;
 
         if (! $gateway?->supportsCheckout() || ! $booking->holdIsActive()) {
-            return $this->redirectToBooking($booking, $request)->withErrors(['payment' => 'Le paiement en ligne n’est pas disponible pour cette réservation.']);
+            return $this->redirectToBooking($booking, $request)->withErrors(['payment' => 'Le paiement en ligne n’est pas disponible pour cette inscription.']);
         }
 
         try {
@@ -112,10 +112,10 @@ class BookingController extends Controller
         $booking = BookingAccess::resolve($request, $reference, ['payment']);
 
         if ($booking->status === BookingStatus::PendingPayment) {
-            $this->bookings->cancel($booking, 'Annulée par le vendeur avant paiement', notify: false);
+            $this->bookings->cancel($booking, 'Annulée par le participant avant paiement', notify: false);
         }
 
-        return redirect()->route('booking.wizard')->with('status', 'Le créneau a été libéré. Vous pouvez en choisir un autre.');
+        return redirect()->route('booking.wizard')->with('status', 'La place a été libérée. Vous pouvez choisir une autre date.');
     }
 
     private function redirectToBooking($booking, Request $request): RedirectResponse
@@ -130,11 +130,11 @@ class BookingController extends Controller
     private function timeline(BookingStatus $status): array
     {
         $order = [
-            'held' => 'Créneau bloqué',
+            'held' => 'Place bloquée',
             'paid' => 'Paiement',
             'validated' => 'Validation',
-            'confirmed' => 'Confirmé',
-            'live' => 'Live',
+            'confirmed' => 'Confirmée',
+            'live' => 'Événement',
         ];
 
         $reached = match ($status) {

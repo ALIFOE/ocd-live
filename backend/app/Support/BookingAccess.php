@@ -6,7 +6,7 @@ use App\Models\Booking;
 use Illuminate\Http\Request;
 
 /**
- * Accès à une réservation : propriétaire connecté, membre de l'équipe,
+ * Accès à une inscription : propriétaire connecté, membre de l'équipe,
  * ou porteur de la clé de suivi (lien reçu par e-mail / WhatsApp, en-tête X-Booking-Key).
  * Toute autre demande reçoit un 404 pour ne pas révéler l'existence de la référence.
  */

@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Représentation d'une réservation pour le site et l'application mobile.
+ * Représentation d'une inscription pour le site et l'application mobile.
  * N'est servie qu'au propriétaire (connecté ou porteur de la clé de suivi).
  *
  * @mixin \App\Models\Booking

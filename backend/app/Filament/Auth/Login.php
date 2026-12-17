@@ -8,7 +8,7 @@ use Filament\Notifications\Notification;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Connexion à la régie habillée avec le gabarit du site (même boîte que « Connexion vendeur »).
+ * Connexion à l’administration habillée avec le gabarit du site (même boîte que la connexion des membres).
  * Toute la logique (limitation d'essais, session, accès au panneau) reste celle de Filament :
  * seules la vue et la mise en page changent.
  */

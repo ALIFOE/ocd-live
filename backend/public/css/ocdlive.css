@@ -213,3 +213,61 @@ html.ocd-lock,html.ocd-lock body{overflow:hidden}
 .vs-error-wrapper .error-title{font-size:90px}
 @media (max-width:767px){.podcast-style7 .podcast-author{display:none}.podcast-style7 .podcast-episode{display:none}}
 @media (prefers-reduced-motion:reduce){.ocd-intro *{animation:none !important;transition:none !important}}
+
+/* ===================================================== Église Baptiste SHALOM */
+.sh-verse-bar{background-color:var(--title-color);color:rgba(255,255,255,.9);padding:24px 0;font-family:var(--title-font);font-size:22px;line-height:1.5;text-align:center}
+.sh-verse-bar i{color:var(--theme-color)}
+.sh-verse-ref{color:var(--theme-color);font-weight:600;white-space:nowrap}
+@media (max-width:767px){.sh-verse-bar{font-size:18px;padding:18px 0}}
+
+.sh-pastor{display:flex;gap:18px;background-color:var(--smoke-color);border-left:4px solid var(--theme-color);padding:24px 26px;margin:25px 0}
+.sh-pastor>i{font-size:34px;color:var(--theme-color);line-height:1.2;flex:0 0 auto}
+.sh-pastor strong{display:block;font-family:var(--title-font);text-transform:uppercase;letter-spacing:.06em;font-size:16px;color:var(--title-color);margin-bottom:4px}
+.sh-pastor p{font-size:15px;line-height:1.75;margin-bottom:8px}
+.sh-pastor span{color:var(--theme-color);font-weight:600;font-size:14px}
+@media (max-width:575px){.sh-pastor{padding:18px;gap:12px}}
+
+.sh-horaire{height:100%;background-color:var(--white-color);border:1px solid var(--border-color);border-top:4px solid var(--secondary-color);padding:34px 28px 30px;transition:all ease .4s}
+.sh-horaire:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(5,24,33,.1);border-top-color:var(--theme-color)}
+.sh-horaire.is-main{background-color:var(--title-color);border-color:var(--title-color);border-top-color:var(--theme-color)}
+.sh-horaire.is-main *{color:var(--white-color)}
+.sh-horaire.is-main p{color:rgba(255,255,255,.8)}
+.sh-horaire.is-main .sh-horaire-day,.sh-horaire.is-main .sh-horaire-icon i{color:var(--theme-color)}
+.sh-horaire-icon{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background-color:var(--smoke-color);font-size:24px;color:var(--theme-color);margin-bottom:18px}
+.sh-horaire.is-main .sh-horaire-icon{background-color:rgba(255,255,255,.1)}
+.sh-horaire-day{font-family:var(--title-font);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:15px;color:var(--secondary-color);margin-bottom:4px}
+.sh-horaire-time{font-family:var(--title-font);font-size:32px;line-height:1.2;margin-bottom:10px}
+.sh-horaire-title{font-size:22px;margin-bottom:10px}
+.sh-horaire p{font-size:15px;line-height:1.7}
+
+.sh-ministere{height:100%;background-color:var(--white-color);border:1px solid var(--border-color);padding:34px 28px;transition:all ease .4s}
+.sh-ministere:hover{border-color:var(--theme-color);box-shadow:0 18px 40px rgba(5,24,33,.08)}
+.sh-ministere-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background-color:var(--smoke-color);color:var(--theme-color);font-size:26px;margin-bottom:18px}
+.sh-ministere h3{margin-bottom:10px;font-size:26px}
+.sh-ministere p{font-size:15px;line-height:1.75}
+.sh-meta{font-size:14px;color:var(--body-color);line-height:1.6}
+
+.sh-sermon{height:100%;display:flex;flex-direction:column;background-color:var(--white-color);border:1px solid var(--border-color)}
+.sh-sermon .podcast-img{overflow:hidden}
+.sh-sermon .podcast-content{padding:26px 28px 30px;flex:1}
+.sh-sermon .podcast-title{font-size:26px;line-height:1.25;margin-bottom:12px}
+.sh-sermon .podcast-content p{font-size:15px;line-height:1.7}
+.sh-sermon .podcast-meta a{font-size:13px}
+
+.sh-event{display:flex;gap:24px;height:100%;background-color:var(--white-color);border:1px solid var(--border-color);border-top:3px solid var(--theme-color);padding:28px}
+.sh-event-date{flex:0 0 80px;align-self:flex-start;background-color:var(--title-color);text-align:center;padding:14px 0 12px}
+.sh-event-date .day{display:block;font-family:var(--title-font);font-size:40px;font-weight:700;line-height:1;color:var(--white-color)}
+.sh-event-date .month{display:block;font-family:var(--title-font);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--theme-color);margin-top:4px}
+.sh-event-body h3{font-size:25px;line-height:1.25;margin-bottom:8px}
+.sh-event-body p{font-size:15px;line-height:1.7}
+@media (max-width:575px){.sh-event{flex-direction:column;gap:16px;padding:22px}}
+
+.sh-quote{background-color:var(--smoke-color);border-left:4px solid var(--theme-color);padding:22px 26px;margin:24px 0;font-style:italic;font-size:17px;line-height:1.75;color:var(--title-color)}
+.sh-quote cite{display:block;margin-top:10px;font-style:normal;font-weight:600;font-size:15px;color:var(--theme-color)}
+
+/* Affichage des dates / petits blocs */
+.sh-card{background-color:var(--white-color);border:1px solid var(--border-color);padding:32px 28px;height:100%}
+.sh-page-list{list-style:none;padding:0;margin:0}
+.sh-page-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border-color)}
+.sh-page-list li:last-child{border-bottom:none}
+.sh-page-list i{color:var(--theme-color);width:22px;text-align:center;padding-top:5px}

@@ -1,4 +1,4 @@
-/* OCD Live — test caméra / micro / débit avant un live à distance. */
+/* Église Baptiste SHALOM — test caméra / micro / débit avant un événement en ligne. */
 (function () {
     'use strict';
 
@@ -118,8 +118,8 @@
         box.hidden = false;
         box.className = 'alert ' + (passed ? 'alert-success' : 'alert-warning');
         box.innerHTML = passed
-            ? '<i class="fas fa-check-circle me-2"></i>Parfait : votre connexion convient pour le live à distance.'
-            : '<i class="fas fa-exclamation-triangle me-2"></i>Connexion insuffisante. Rapprochez-vous du routeur, coupez les autres appareils, ou passez en présentiel.';
+            ? '<i class="fas fa-check-circle me-2"></i>Parfait : votre connexion convient pour participer en ligne.'
+            : '<i class="fas fa-exclamation-triangle me-2"></i>Connexion insuffisante. Rapprochez-vous du routeur, coupez les autres appareils ou choisissez la participation sur place.';
 
         if (!root.dataset.save) {
             // Sans réservation, le serveur n'enregistre rien : on garde au moins le signal.
@@ -132,7 +132,7 @@
             credentials: 'same-origin',
             body: JSON.stringify(results)
         }).then(function (r) {
-            if (r.ok) box.innerHTML += '<br><small>Résultat transmis à la régie.</small>';
+            if (r.ok) box.innerHTML += '<br><small>Résultat enregistré avec votre inscription.</small>';
         }).catch(function () {});
     }
 

@@ -15,10 +15,10 @@ final class IcsCalendar
 
         $location = $booking->mode === BookingMode::Presentiel
             ? config('ocdlive.contact.address')
-            : 'En ligne – salle à distance '.$brand;
+            : 'En ligne (visioconférence)';
 
         $description = implode('\n', [
-            'Réservation '.$booking->reference.' – '.$booking->package->name,
+            'Inscription '.$booking->reference.' – '.$booking->package->name,
             $booking->modeLabel(),
             'Suivi : '.$booking->trackingUrl(),
             'Contact : '.config('ocdlive.contact.phone'),
@@ -27,22 +27,22 @@ final class IcsCalendar
         $lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//'.$brand.'//Reservations//FR',
+            'PRODID:-//'.$brand.'//Inscriptions//FR',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
-            'UID:'.$booking->reference.'@ocdlive',
+            'UID:'.$booking->reference.'@eglise-shalom',
             'DTSTAMP:'.$fmt(now()),
             'DTSTART:'.$fmt($booking->starts_at),
             'DTEND:'.$fmt($booking->ends_at),
-            'SUMMARY:'.self::escape('Live '.$brand.' – '.$booking->business->name),
+            'SUMMARY:'.self::escape('Événement '.$brand.' – '.$booking->business->name),
             'LOCATION:'.self::escape($location),
             'DESCRIPTION:'.self::escape($description, keepNewlines: true),
             'URL:'.$booking->trackingUrl(),
             'BEGIN:VALARM',
             'TRIGGER:-PT2H',
             'ACTION:DISPLAY',
-            'DESCRIPTION:'.self::escape('Votre live '.$brand.' commence dans 2 heures'),
+            'DESCRIPTION:'.self::escape('Votre événement '.$brand.' commence dans 2 heures'),
             'END:VALARM',
             'END:VEVENT',
             'END:VCALENDAR',

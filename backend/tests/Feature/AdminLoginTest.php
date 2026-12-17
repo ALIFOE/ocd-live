@@ -17,7 +17,7 @@ class AdminLoginTest extends TestCase
     {
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('Connectez-vous à la régie')
+            ->assertSee('Connectez-vous à l’administration')
             ->assertSee('assets/css/style.css', false)
             ->assertSee('class="vs-header', false);
     }

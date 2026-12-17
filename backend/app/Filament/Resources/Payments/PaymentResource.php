@@ -27,7 +27,7 @@ class PaymentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBanknotes;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Réservations';
+    protected static string|UnitEnum|null $navigationGroup = 'Inscriptions';
 
     protected static ?int $navigationSort = 2;
 
@@ -42,7 +42,7 @@ class PaymentResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('reference')->label('Réf. paiement')->searchable()->copyable()->toggleable(),
-                TextColumn::make('booking.reference')->label('Réservation')->searchable()
+                TextColumn::make('booking.reference')->label('Inscription')->searchable()
                     ->url(fn (Payment $r) => $r->booking ? BookingResource::getUrl('view', ['record' => $r->booking]) : null),
                 TextColumn::make('business.name')->label('Business')->searchable(),
                 TextColumn::make('package.name')->label('Formule'),
@@ -63,7 +63,7 @@ class PaymentResource extends Resource
             ])
             ->recordActions([
                 Action::make('booking')
-                    ->label('Réservation')
+                    ->label('Inscription')
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->visible(fn (Payment $r) => $r->booking !== null)
                     ->url(fn (Payment $r) => BookingResource::getUrl('view', ['record' => $r->booking])),

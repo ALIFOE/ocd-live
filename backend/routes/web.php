@@ -8,8 +8,10 @@ use App\Http\Controllers\Web\PageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('/le-concept', [PageController::class, 'concept'])->name('concept');
-Route::get('/tarifs', [PageController::class, 'pricing'])->name('pricing');
+Route::get('/notre-eglise', [PageController::class, 'concept'])->name('concept');
+Route::get('/evenements', [PageController::class, 'pricing'])->name('pricing');
+Route::get('/predications', [PageController::class, 'sermons'])->name('sermons');
+Route::get('/dons', [PageController::class, 'giving'])->name('giving');
 Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/conditions-generales', [PageController::class, 'terms'])->name('terms');
 Route::get('/confidentialite', [PageController::class, 'privacy'])->name('privacy');
@@ -18,15 +20,15 @@ Route::get('/test-connexion', [PageController::class, 'connectionTest'])->name('
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 
-// Parcours de réservation (la page appelle l'API v1, comme l'application mobile).
-Route::get('/reserver', [BookingController::class, 'wizard'])->name('booking.wizard');
-Route::get('/reservation/{reference}', [BookingController::class, 'show'])->name('bookings.show');
-Route::post('/reservation/{reference}/paiement', [BookingController::class, 'pay'])->middleware('throttle:bookings')->name('bookings.pay');
-Route::post('/reservation/{reference}/paiement-en-ligne', [BookingController::class, 'checkout'])->middleware('throttle:bookings')->name('bookings.checkout');
-Route::get('/reservation/{reference}/retour-paiement', [BookingController::class, 'paymentReturn'])->name('bookings.payment-return');
-Route::post('/reservation/{reference}/annuler', [BookingController::class, 'cancel'])->name('bookings.cancel');
+// Parcours d'inscription aux événements (la page appelle l'API v1).
+Route::get('/inscription', [BookingController::class, 'wizard'])->name('booking.wizard');
+Route::get('/inscription/{reference}', [BookingController::class, 'show'])->name('bookings.show');
+Route::post('/inscription/{reference}/paiement', [BookingController::class, 'pay'])->middleware('throttle:bookings')->name('bookings.pay');
+Route::post('/inscription/{reference}/paiement-en-ligne', [BookingController::class, 'checkout'])->middleware('throttle:bookings')->name('bookings.checkout');
+Route::get('/inscription/{reference}/retour-paiement', [BookingController::class, 'paymentReturn'])->name('bookings.payment-return');
+Route::post('/inscription/{reference}/annuler', [BookingController::class, 'cancel'])->name('bookings.cancel');
 
-// Espace vendeur : connexion par code e-mail, sans mot de passe.
+// Espace membre : connexion par code e-mail, sans mot de passe.
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [LoginController::class, 'show'])->name('login');
     Route::post('/connexion/code', [LoginController::class, 'sendCode'])->middleware('throttle:otp')->name('login.code');

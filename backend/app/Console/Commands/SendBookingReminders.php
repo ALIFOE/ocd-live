@@ -9,14 +9,14 @@ use Illuminate\Console\Command;
 use Throwable;
 
 /**
- * Rappels J-3, J-1 et H-2. Une réservation prise tardivement ne reçoit que
+ * Rappels J-3, J-1 et H-2. Une inscription prise tardivement ne reçoit que
  * le rappel le plus proche (pas trois messages d'un coup).
  */
 class SendBookingReminders extends Command
 {
     protected $signature = 'bookings:send-reminders';
 
-    protected $description = 'Envoie les rappels automatiques avant chaque live';
+    protected $description = 'Envoie les rappels automatiques avant chaque événement';
 
     public function handle(): int
     {

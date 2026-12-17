@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** Gabarit hebdomadaire : « le mardi à 14:00, le studio est réservable ». */
+/** Gabarit hebdomadaire : « le mardi à 19:00, un événement est proposé ». */
 class StudioSlot extends Model
 {
     public const WEEKDAYS = [

@@ -24,15 +24,15 @@ class StudioSlotResource extends Resource
 {
     protected static ?string $model = StudioSlot::class;
 
-    protected static ?string $modelLabel = 'créneau du studio';
+    protected static ?string $modelLabel = 'horaire';
 
-    protected static ?string $pluralModelLabel = 'horaires du studio';
+    protected static ?string $pluralModelLabel = 'horaires des événements';
 
-    protected static ?string $navigationLabel = 'Horaires du studio';
+    protected static ?string $navigationLabel = 'Horaires';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClock;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Studio';
+    protected static string|UnitEnum|null $navigationGroup = 'Horaires';
 
     public static function form(Schema $schema): Schema
     {
@@ -44,7 +44,7 @@ class StudioSlotResource extends Resource
                 ->regex('/^([01]\d|2[0-3]):[0-5]\d$/')
                 ->required()
                 ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, callable $get) => $rule->where('weekday', $get('weekday')))
-                ->helperText('Une séance dure '.config('ocdlive.session_minutes').' min + '.config('ocdlive.buffer_minutes').' min de mise en place.'),
+                ->helperText('Un événement dure '.config('ocdlive.session_minutes').' min + '.config('ocdlive.buffer_minutes').' min de mise en place.'),
             Toggle::make('is_active')->label('Ouvert à la réservation')->default(true),
         ]);
     }
@@ -57,7 +57,7 @@ class StudioSlotResource extends Resource
             ->columns([
                 TextColumn::make('weekday')->label('Jour')->formatStateUsing(fn ($state) => StudioSlot::WEEKDAYS[$state] ?? $state),
                 TextColumn::make('start_time')->label('Début')->sortable(),
-                TextColumn::make('end_time')->label('Fin du live')->state(fn (StudioSlot $r) => \Carbon\Carbon::createFromFormat('H:i', $r->start_time)->addMinutes((int) config('ocdlive.session_minutes'))->format('H:i')),
+                TextColumn::make('end_time')->label('Fin')->state(fn (StudioSlot $r) => \Carbon\Carbon::createFromFormat('H:i', $r->start_time)->addMinutes((int) config('ocdlive.session_minutes'))->format('H:i')),
                 ToggleColumn::make('is_active')->label('Ouvert'),
             ])
             ->recordActions([EditAction::make(), DeleteAction::make()])

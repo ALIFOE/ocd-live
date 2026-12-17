@@ -1,4 +1,4 @@
-/* OCD Live — page de suivi : compte à rebours du blocage, copie du numéro, mise à jour automatique du statut. */
+/* Église Baptiste SHALOM — page de suivi : compte à rebours du blocage, copie du numéro, mise à jour automatique du statut. */
 (function () {
     'use strict';
 
@@ -18,7 +18,7 @@
         });
     });
 
-    // Compte à rebours du blocage de créneau (compteurs du thème)
+    // Compte à rebours du blocage de place (compteurs du thème)
     var seconds = parseInt(root.getAttribute('data-hold-seconds') || '0', 10);
     var min = document.getElementById('hold-min');
     var sec = document.getElementById('hold-sec');

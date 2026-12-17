@@ -12,7 +12,7 @@ class ManageStudioSlots extends ManageRecords
 
     public function getSubheading(): string
     {
-        return 'Gabarit hebdomadaire : chaque ligne devient un créneau réservable chaque semaine, à partir du '
+        return 'Gabarit hebdomadaire : chaque ligne devient un horaire d’événement chaque semaine, à partir du '
             .\Carbon\Carbon::parse(config('ocdlive.opens_on'))->translatedFormat('j F Y').'.';
     }
 

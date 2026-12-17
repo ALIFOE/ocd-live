@@ -13,7 +13,7 @@ class ViewBooking extends ViewRecord
 
     public function getTitle(): string
     {
-        return 'Réservation '.$this->record->reference;
+        return 'Inscription '.$this->record->reference;
     }
 
     public function getSubheading(): string

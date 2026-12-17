@@ -4,13 +4,15 @@ namespace Database\Seeders;
 
 use App\Models\Package;
 use App\Models\Payment;
+use App\Models\User;
 use App\Services\Booking\AvailabilityService;
 use App\Services\Booking\BookingService;
 use Illuminate\Database\Seeder;
 
 /**
  * Données de démonstration (local uniquement) : php artisan db:seed --class=DemoSeeder
- * Crée quelques réservations à différents états pour visualiser l'administration.
+ * Crée quelques inscriptions à différents états pour visualiser l’administration.
+ * Nécessite d’avoir lancé DatabaseSeeder avant.
  */
 class DemoSeeder extends Seeder
 {
@@ -22,20 +24,46 @@ class DemoSeeder extends Seeder
             return;
         }
 
-        $vendors = [
-            ['Ama Mensah', 'ama@example.com', '+228 90 11 22 33', 'Ama Beauté', 'Cosmétiques naturels', 'presentiel', 'TG', 'Beurre de karité, savon noir, huiles'],
-            ['Koffi Agbeko', 'koffi@example.com', '+228 91 44 55 66', 'Koffi Tissus', 'Pagnes et wax', 'presentiel', 'TG', 'Pagnes wax, kente, tissus brodés'],
-            ['Brice Ndzana', 'brice@example.com', '+237 6 77 88 99 00', 'Ndzana Électro', 'Électronique', 'distance', 'CM', 'Téléphones reconditionnés, accessoires'],
-            ['Fatou Diallo', 'fatou@example.com', '+33 6 12 34 56 78', 'Saveurs de Fatou', 'Épicerie fine', 'distance', 'FR', 'Épices, bissap, gingembre séché'],
+        if (! Package::query()->exists()) {
+            $this->command?->error('Lancez d’abord : php artisan db:seed');
+
+            return;
+        }
+
+        $participants = [
+            ['Ama Kossi', 'ama@example.com', '+228 90 11 22 33', 'Église locale de Bè', 'Membre', 'presentiel', 'TG', 'Participation à la veillée de prière'],
+            ['Koffi Mensah', 'koffi@example.com', '+228 91 44 55 66', 'Groupe des jeunes SHALOM', 'Responsable jeunesse', 'presentiel', 'TG', 'Inscription pour 2 jeunes'],
+            ['Grâce Adjo', 'grace@example.com', '+228 92 77 88 99', 'Église locale d’Aflao', 'Choriste', 'presentiel', 'TG', 'Participation à la formation chorale'],
+            ['Samuel Doe', 'samuel@example.com', '+33 6 12 34 56 78', 'Diaspora — Europe', 'Membre', 'distance', 'FR', 'Suivi en ligne du séminaire'],
         ];
 
-        $admin = \App\Models\User::query()->where('role', 'admin')->first();
+        $preferred = [
+            'inscription-simple', 'inscription-couple', 'retraite-jeunes', 'participation-en-ligne',
+        ];
+
+        $admin = User::query()->where('role', 'admin')->first();
         $packages = Package::query()->active()->get()->keyBy('slug');
         $day = $availability->openingDate();
         $i = 0;
 
-        foreach ($vendors as [$name, $email, $phone, $business, $activity, $mode, $country, $products]) {
-            $slots = array_values(array_filter($availability->slotsForDate($day->addDays($i)), fn ($s) => $s['available']));
+        foreach ($participants as [$name, $email, $phone, $business, $activity, $mode, $country, $products]) {
+            $slug = $preferred[$i] ?? 'inscription-simple';
+            $package = $packages[$slug] ?? $packages->first();
+            if (! $package) {
+                $i++;
+
+                continue;
+            }
+
+            $mode = in_array($mode, $package->modes ?? [], true) ? $mode : ($package->modes[0] ?? 'presentiel');
+
+            $slots = [];
+            for ($offset = 0; $offset < 7 && $slots === []; $offset++) {
+                $slots = array_values(array_filter(
+                    $availability->slotsForDate($day->addDays($i + $offset)),
+                    fn ($s) => $s['available'],
+                ));
+            }
             if ($slots === []) {
                 $i++;
 
@@ -45,12 +73,12 @@ class DemoSeeder extends Seeder
             $booking = $bookings->hold([
                 'mode' => $mode,
                 'starts_at' => $slots[0]['starts_at']->toIso8601String(),
-                'package' => $mode === 'distance' && $i % 2 ? 'distance-animatrice' : ($i === 1 ? 'pack-4-seances' : 'seance-unique'),
+                'package' => $package->slug,
                 'country' => $country,
                 'products' => $products,
                 'contact' => ['name' => $name, 'email' => $email, 'phone' => $phone],
                 'business' => [
-                    'name' => $business, 'activity' => $activity, 'address' => 'Quartier Bè, Lomé',
+                    'name' => $business, 'activity' => $activity, 'address' => '[Adresse à compléter], Lomé',
                     'city' => 'Lomé', 'public_phone' => $phone, 'whatsapp' => $phone,
                 ],
             ]);
@@ -68,6 +96,6 @@ class DemoSeeder extends Seeder
             $i++;
         }
 
-        $this->command?->info('Réservations de démonstration créées.');
+        $this->command?->info('Inscriptions de démonstration créées.');
     }
 }

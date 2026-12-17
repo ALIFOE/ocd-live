@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Test de connexion')
-@section('description', 'Vérifiez votre caméra, votre micro et votre débit avant un live à distance OCD Live.')
+@section('description', 'Vérifiez votre caméra, votre micro et votre débit avant de participer en ligne à un événement de l’Église Baptiste SHALOM.')
 @section('hide_cta', true)
 
 @push('head')
@@ -22,12 +22,12 @@
                          data-key="{{ $key }}"
                          data-download="{{ asset('assets/img/hero/hero-3-1.jpg') }}">
                         <div class="title-area mb-4">
-                            <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Live à distance</span>
-                            <h2 class="sec-title h3 mb-2">Prêt pour le direct ?</h2>
+                            <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Participation en ligne</span>
+                            <h2 class="sec-title h3 mb-2">Prêt pour l’événement en ligne ?</h2>
                             @if ($booking)
-                                <p class="mb-0">Réservation <strong>{{ $booking->reference }}</strong> · {{ $booking->scheduleLabel() }}. Le résultat part à la régie.</p>
+                                <p class="mb-0">Inscription <strong>{{ $booking->reference }}</strong> · {{ $booking->scheduleLabel() }}. Le résultat est enregistré avec votre inscription.</p>
                             @else
-                                <p class="mb-0">Faites le test depuis l’appareil et l’endroit de votre live.</p>
+                                <p class="mb-0">Faites le test depuis l’appareil et l’endroit d’où vous participerez.</p>
                             @endif
                         </div>
 
@@ -52,18 +52,18 @@
                 <div class="col-lg-5">
                     <div class="title-area">
                         <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Astuces</span>
-                        <h2 class="sec-title h3">Un live sans coupure</h2>
+                        <h2 class="sec-title h3">Une connexion stable</h2>
                     </div>
                     <div class="list-style2">
                         <ul class="list-unstyled">
                             <li>Débit montant d’au moins 1,5 Mb/s</li>
                             <li>Téléphone chargé et branché</li>
-                            <li>Téléphone stable, à la verticale</li>
-                            <li>Face à la lumière, jamais dos à elle</li>
-                            <li>Endroit calme, Wi-Fi libre</li>
+                            <li>Appareil stable, Wi-Fi ou données solides</li>
+                            <li>Endroit calme et bien éclairé</li>
+                            <li>Casque ou écouteurs si possible</li>
                         </ul>
                     </div>
-                    <p>Si votre connexion coupe, la régie bascule sur l’animatrice : votre live continue.</p>
+                    <p>Si votre connexion coupe, reconnectez-vous simplement au lien de l’événement.</p>
                 </div>
             </div>
         </div>

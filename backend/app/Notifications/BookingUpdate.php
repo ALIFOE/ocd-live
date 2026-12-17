@@ -13,7 +13,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Messages envoyés au vendeur à chaque étape de sa réservation. */
+/** Messages envoyés au participant à chaque étape de son inscription. */
 class BookingUpdate extends Notification implements ShouldQueue
 {
     use Queueable;
@@ -38,17 +38,17 @@ class BookingUpdate extends Notification implements ShouldQueue
     public function subject(): string
     {
         return match ($this->event) {
-            'held' => 'Créneau bloqué '.config('ocdlive.hold_minutes').' min : finalisez votre paiement',
+            'held' => 'Place bloquée '.config('ocdlive.hold_minutes').' min : finalisez votre paiement',
             'payment_submitted' => 'Paiement reçu, vérification en cours',
-            'payment_received' => 'Paiement confirmé : votre live est en validation',
-            'credit_used' => 'Réservation reçue : votre live est en validation',
-            'confirmed' => 'Votre live est confirmé',
-            'refused' => 'Votre réservation n’a pas été retenue',
-            'cancelled' => 'Votre réservation est annulée',
-            'rescheduled' => 'Votre live a changé d’horaire',
+            'payment_received' => 'Paiement confirmé : votre inscription est en validation',
+            'credit_used' => 'Inscription reçue : validation en cours',
+            'confirmed' => 'Votre inscription est confirmée',
+            'refused' => 'Votre inscription n’a pas été retenue',
+            'cancelled' => 'Votre inscription est annulée',
+            'rescheduled' => 'Votre événement a changé d’horaire',
             'payment_rejected' => 'Paiement non vérifié',
-            'slot_lost' => 'Paiement reçu : choisissez un nouveau créneau',
-            default => 'Votre réservation '.config('ocdlive.brand'),
+            'slot_lost' => 'Paiement reçu : choisissez une autre date',
+            default => 'Votre inscription '.config('ocdlive.brand'),
         };
     }
 
@@ -61,34 +61,34 @@ class BookingUpdate extends Notification implements ShouldQueue
 
         return match ($this->event) {
             'held' => [
-                "Votre créneau du {$when} vous est réservé pendant ".config('ocdlive.hold_minutes').' minutes.',
+                "Votre place pour le {$when} vous est réservée pendant ".config('ocdlive.hold_minutes').' minutes.',
                 'Montant : '.($b->payment ? $b->payment->formattedAmount() : Money::format($b->package->price, $b->package->currency))
-                    .'. Payez par T-Money ou Flooz, puis saisissez la référence de transaction sur la page de votre réservation.',
+                    .'. Payez par T-Money ou Flooz, puis saisissez la référence de transaction sur la page de votre inscription.',
             ],
             'payment_submitted' => [
                 'Nous avons bien reçu la référence de votre paiement ('.($b->payment?->payer_reference ?? '—').').',
                 "L’équipe {$operator} la vérifie : vous recevrez une confirmation très vite.",
             ],
             'payment_received', 'credit_used' => [
-                "Votre live du {$when} est enregistré.",
-                "L’équipe {$operator} vérifie maintenant les produits que vous allez présenter, puis confirme votre séance.",
+                "Votre inscription pour le {$when} est enregistrée.",
+                "L’équipe {$operator} vérifie vos précisions puis confirme votre inscription.",
             ],
             'confirmed' => array_values(array_filter([
                 "Rendez-vous le {$when}. ".$b->modeLabel().'.',
-                'Préparez vos produits, leurs prix, votre numéro de téléphone et votre adresse : ils seront affichés à l’écran pendant le direct.',
+                'Présentez-vous avec votre référence '.$b->reference.' ; arrivez à l’heure indiquée.',
                 $b->mode === BookingMode::Presentiel
-                    ? 'Arrivez 20 minutes avant au studio : '.config('ocdlive.contact.address').'.'
-                    : 'Faites le test de connexion (caméra, micro, débit) la veille du live : '.$b->connectionTestUrl(),
+                    ? 'Lieu : '.config('ocdlive.contact.address').'.'
+                    : 'Faites le test de connexion (caméra, micro, débit) avant l’événement : '.$b->connectionTestUrl(),
             ])),
             'refused' => [
-                "Votre réservation du {$when} n’a pas été retenue.",
+                "Votre inscription du {$when} n’a pas été retenue.",
                 'Motif : '.($this->detail ?: 'non précisé').'.',
-                'La séance a été recréditée sur votre compte. Contactez-nous pour un remboursement ou pour en parler.',
+                'La place a été recréditée sur votre compte. Contactez-nous pour en parler.',
             ],
             'cancelled' => array_values(array_filter([
-                "Votre réservation du {$when} est annulée.",
+                "Votre inscription du {$when} est annulée.",
                 $this->detail ? 'Motif : '.$this->detail.'.' : null,
-                $b->credit_id ? 'La séance a été recréditée sur votre compte : vous pouvez réserver un autre créneau.' : null,
+                $b->credit_id ? 'Votre crédit d’inscription a été recrédité : vous pouvez choisir une autre date.' : null,
             ])),
             'rescheduled' => [
                 "Nouvel horaire : {$when}.",
@@ -97,11 +97,11 @@ class BookingUpdate extends Notification implements ShouldQueue
             'payment_rejected' => [
                 'Nous n’avons pas retrouvé votre paiement sur notre relevé Mobile Money.',
                 'Motif : '.($this->detail ?: 'référence introuvable').'.',
-                'Le créneau a été libéré. Écrivez-nous sur WhatsApp au '.config('ocdlive.contact.phone').' avec votre reçu si vous avez bien payé.',
+                'La place a été libérée. Écrivez-nous sur WhatsApp au '.config('ocdlive.contact.phone').' avec votre reçu si vous avez bien payé.',
             ],
             'slot_lost' => [
-                'Votre paiement est bien reçu, mais le créneau a été repris pendant le délai de paiement.',
-                'Votre séance est créditée sur votre compte : connectez-vous pour choisir un nouvel horaire.',
+                'Votre paiement est bien reçu, mais la place a été reprise pendant le délai de paiement.',
+                'Votre crédit d’inscription est disponible : connectez-vous pour choisir une nouvelle date.',
             ],
             default => [],
         };
@@ -110,18 +110,18 @@ class BookingUpdate extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $mail = (new MailMessage)
-            ->subject('[OCD Live] '.$this->subject().' · '.$this->booking->reference)
+            ->subject('['.config('ocdlive.brand').'] '.$this->subject().' · '.$this->booking->reference)
             ->greeting('Bonjour '.($notifiable->name ?? '').',');
 
         foreach ($this->lines() as $line) {
             $mail->line($line);
         }
 
-        $mail->action($this->event === 'held' ? 'Finaliser le paiement' : 'Voir ma réservation', $this->booking->trackingUrl())
+        $mail->action($this->event === 'held' ? 'Finaliser le paiement' : 'Voir mon inscription', $this->booking->trackingUrl())
             ->salutation('L’équipe '.config('ocdlive.brand').' · '.config('ocdlive.operator'));
 
         if (in_array($this->event, ['confirmed', 'rescheduled'], true)) {
-            $mail->attachData(IcsCalendar::forBooking($this->booking), 'live-'.$this->booking->reference.'.ics', [
+            $mail->attachData(IcsCalendar::forBooking($this->booking), 'evenement-'.$this->booking->reference.'.ics', [
                 'mime' => 'text/calendar',
             ]);
         }

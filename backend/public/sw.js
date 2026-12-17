@@ -1,9 +1,9 @@
 /*
- * OCD Live — service worker minimal.
+ * Église Baptiste SHALOM — service worker minimal.
  * Statiques (CSS, JS, polices, images du thème) : cache d'abord, pour économiser les données mobiles.
  * Pages et API : toujours le réseau (disponibilités et statuts doivent être exacts).
  */
-const CACHE = 'ocd-static-v3';
+const CACHE = 'shalom-static-v1';
 
 self.addEventListener('install', (event) => self.skipWaiting());
 

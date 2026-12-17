@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 150" width="620" height="150" role="img" aria-label="Église Baptiste SHALOM">
+  <g>
+    <circle cx="72" cy="72" r="58" fill="#F58800"/>
+    <circle cx="72" cy="72" r="58" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect x="65" y="34" width="14" height="76" rx="2" fill="#fff"/>
+    <rect x="41" y="56" width="62" height="14" rx="2" fill="#fff"/>
+  </g>
+  <text x="152" y="42" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="4.5" fill="#F58800">ÉGLISE BAPTISTE</text>
+  <text x="148" y="100" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" letter-spacing="1" fill="#ffffff">SHALOM</text>
+  <text x="153" y="127" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="0.4" fill="#ffffff" fill-opacity="0.85">Convention Baptiste du Togo · Association AGAPE</text>
+</svg>

@@ -1,7 +1,7 @@
-{{-- Carte formule (package-style1 du thème). $package : App\Models\Package ; $mode : presentiel|distance ; $index : position --}}
+{{-- Carte formule d'inscription (package-style1 du thème). $package : App\Models\Package ; $mode : presentiel|distance ; $index : position --}}
 <div class="package-style1 ocd-pack {{ $package->is_featured ? 'active' : '' }}">
     @if ($package->is_featured)
-        <span class="ocd-tag">Populaire</span>
+        <span class="ocd-tag">Recommandée</span>
     @endif
     <h3 class="package-title">{{ $package->name }}</h3>
     <div class="package-body">
@@ -9,11 +9,7 @@
         <div class="package-price">{{ number_format($package->price, 0, ',', ' ') }}<span class="duration"> FCFA</span></div>
     </div>
     <div class="package-label">
-        @if ($package->sessions_count > 1)
-            {{ $package->sessions_count }} lives <small>· {{ number_format($package->unitPrice(), 0, ',', ' ') }} F / live</small>
-        @else
-            1 live · 1 h 30
-        @endif
+        {{ $package->tagline }}
     </div>
     <div class="package-list">
         <ul>
@@ -22,5 +18,5 @@
             @endforeach
         </ul>
     </div>
-    <a href="{{ route('booking.wizard', ['mode' => $mode, 'formule' => $package->slug]) }}" class="package-btn vs-btn style7">Choisir</a>
+    <a href="{{ route('booking.wizard', ['mode' => $mode, 'formule' => $package->slug]) }}" class="package-btn vs-btn style7">S’inscrire</a>
 </div>

@@ -1,6 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Questions fréquentes')
+@section('description', 'Horaires des cultes, première visite, baptême, demandes de prière, dons : les réponses aux questions les plus fréquentes sur l’Église Baptiste SHALOM.')
 
 @section('content')
     @include('partials.page-header', ['title' => 'FAQ', 'crumb' => 'Questions fréquentes'])
@@ -11,13 +12,13 @@
                 <div class="col-lg-5 col-xl-5 d-none d-lg-block">
                     <div class="img-box3 mb-30">
                         @foreach (range(1, 6) as $n)
-                            <div class="img-{{ $n }}"><img src="{{ asset('assets/img/about/ab-3-'.$n.'.png') }}" alt=""></div>
+                            <div class="img-{{ $n }}"><img src="{{ asset('assets/img/about/ab-3-'.$n.'.png') }}" alt="" loading="lazy"></div>
                         @endforeach
                     </div>
                 </div>
                 <div class="col-lg-7 col-xl-7">
                     <div class="title-area">
-                        <span class="sec-subtitle"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Une question ?</span>
+                        <span class="sec-subtitle"><i class="fas fa-question-circle me-2"></i>Une question ?</span>
                         <h2 class="sec-title">Les réponses en un clic</h2>
                     </div>
                     <div class="nav nav-tabs tabnav-style1 justify-content-start" role="tablist">
@@ -33,8 +34,8 @@
                         @endforeach
                     </div>
                     <div class="d-flex flex-wrap gap-3 mt-4">
-                        <a href="https://wa.me/{{ $ocd['contact']['whatsapp'] }}" class="vs-btn style2" target="_blank" rel="noopener" data-event="cta_whatsapp"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
-                        <a href="tel:{{ preg_replace('/\s+/', '', $ocd['contact']['phone']) }}" class="vs-btn" data-event="cta_call"><i class="fas fa-phone-alt me-1"></i> Appeler</a>
+                        <a href="https://wa.me/{{ $eglise['contact']['whatsapp'] }}" class="vs-btn style2" target="_blank" rel="noopener" data-event="cta_whatsapp"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
+                        <a href="tel:{{ preg_replace('/\s+/', '', $eglise['contact']['telephone']) }}" class="vs-btn" data-event="cta_call"><i class="fas fa-phone-alt me-1"></i> Appeler</a>
                     </div>
                 </div>
             </div>

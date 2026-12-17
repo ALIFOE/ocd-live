@@ -32,7 +32,7 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Clients';
+    protected static string|UnitEnum|null $navigationGroup = 'Participants';
 
     /** Seul un administrateur gère les comptes et les rôles. */
     public static function canViewAny(): bool
@@ -54,7 +54,7 @@ class UserResource extends Resource
                 ->revealable()
                 ->minLength(10)
                 ->dehydrated(fn ($state) => filled($state))
-                ->helperText('Requis pour accéder à l’administration. Les vendeurs se connectent par code e-mail.'),
+                ->helperText('Requis pour accéder à l’administration. Les participants se connectent par code e-mail.'),
         ]);
     }
 

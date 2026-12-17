@@ -14,8 +14,8 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Alerte interne Bovann Group : qui, quel business, quel jour, quelle heure,
- * présentiel ou depuis quel pays (exigence de la vidéo).
+ * Alerte interne pour l'équipe de l'église : qui, quelle église locale / groupe,
+ * quel jour, quelle heure, sur place ou en ligne.
  */
 class NewBookingAlert extends Notification implements ShouldQueue
 {
@@ -41,10 +41,10 @@ class NewBookingAlert extends Notification implements ShouldQueue
 
         return match ($this->context) {
             'payment_submitted' => "Paiement à vérifier — {$name}",
-            'paid' => "Nouvelle réservation payée — {$name}",
-            'credit' => "Nouvelle réservation (crédit) — {$name}",
-            'slot_lost' => "Paiement reçu, créneau repris — {$name}",
-            default => "Réservation — {$name}",
+            'paid' => "Nouvelle inscription payée — {$name}",
+            'credit' => "Nouvelle inscription (crédit) — {$name}",
+            'slot_lost' => "Paiement reçu, place reprise — {$name}",
+            default => "Inscription — {$name}",
         };
     }
 
@@ -57,7 +57,7 @@ class NewBookingAlert extends Notification implements ShouldQueue
             'Réf. '.$b->reference.' · '.$b->user->name.' · '.$b->business->name.' ('.$b->business->activity.')',
             $b->scheduleLabel().' (heure de Lomé)',
             $b->modeLabel(),
-            'Package : '.$b->package->name,
+            'Formule : '.$b->package->name,
             'Téléphone : '.($b->user->phone ?: $b->business->public_phone),
         ];
 
@@ -76,7 +76,7 @@ class NewBookingAlert extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage)->subject('[OCD Live] '.$this->title())->greeting($this->title());
+        $mail = (new MailMessage)->subject('['.config('ocdlive.brand').'] '.$this->title())->greeting($this->title());
         foreach ($this->details() as $line) {
             $mail->line($line);
         }

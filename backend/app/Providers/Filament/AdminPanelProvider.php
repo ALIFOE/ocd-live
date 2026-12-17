@@ -20,7 +20,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
-/** Back-office Bovann Group : réservations, validation, paiements, planning du studio. */
+/** Back-office Église Baptiste SHALOM : inscriptions, validation, paiements, planning des événements. */
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
@@ -31,9 +31,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login(Login::class)
             ->profile()
-            ->brandName('OCD Live · Régie')
-            ->brandLogo(asset('images/brand/logo-ocd-live.svg'))
-            ->darkModeBrandLogo(asset('images/brand/logo-ocd-live-white.svg'))
+            ->brandName('Église Baptiste SHALOM · Administration')
+            ->brandLogo(asset('images/brand/logo-shalom.svg'))
+            ->darkModeBrandLogo(asset('images/brand/logo-shalom-white.svg'))
             ->brandLogoHeight('3rem')
             ->favicon(asset('images/brand/favicon.svg'))
             ->colors([
@@ -47,7 +47,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->font('Montserrat')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->navigationGroups(['Réservations', 'Catalogue', 'Studio', 'Clients'])
+            ->navigationGroups(['Inscriptions', 'Catalogue', 'Horaires', 'Participants'])
             ->navigationItems([
                 NavigationItem::make('Voir le site')
                     ->url('/', shouldOpenInNewTab: true)

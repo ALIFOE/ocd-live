@@ -39,7 +39,7 @@ class CinetPayGateway implements PaymentGateway
             'amount' => $payment->amount,
             'currency' => $payment->currency,
             // Pas de caractères spéciaux dans la description (exigence CinetPay).
-            'description' => 'OCD Live reservation '.$booking->reference,
+            'description' => 'Eglise Baptiste SHALOM - inscription '.$booking->reference,
             'notify_url' => route('webhooks.payments', ['provider' => 'cinetpay']),
             'return_url' => route('bookings.payment-return', ['reference' => $booking->reference, 'cle' => $booking->access_key]),
             'channels' => 'ALL',

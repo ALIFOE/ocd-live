@@ -8,7 +8,7 @@ use App\Support\BookingAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** Test de connexion obligatoire avant un live à distance (caméra, micro, débit montant). */
+/** Test de connexion conseillé avant un événement en ligne (caméra, micro, débit montant). */
 class ConnectionTestController extends Controller
 {
     public const MIN_UPLOAD_MBPS = 1.5;
@@ -44,8 +44,8 @@ class ConnectionTestController extends Controller
             'passed' => $data['passed'],
             'min_upload_mbps' => self::MIN_UPLOAD_MBPS,
             'advice' => $data['passed']
-                ? 'Votre connexion convient pour le live à distance.'
-                : 'Connexion insuffisante : rapprochez-vous du routeur, coupez les autres appareils ou prévoyez le live en présentiel.',
+                ? 'Votre connexion convient pour la participation en ligne.'
+                : 'Connexion insuffisante : rapprochez-vous du routeur, coupez les autres appareils ou prévoyez de participer sur place.',
         ]);
     }
 }

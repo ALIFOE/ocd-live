@@ -50,17 +50,17 @@ class PackageResource extends Resource
             Section::make('Prix et séances')->columns(3)->columnSpanFull()->schema([
                 TextInput::make('price')->label('Prix total')->numeric()->minValue(0)->required()->suffix('FCFA')
                     ->helperText('Multiple de 5 recommandé pour le Mobile Money.'),
-                TextInput::make('sessions_count')->label('Nombre de lives')->numeric()->minValue(1)->default(1)->required(),
+                TextInput::make('sessions_count')->label('Nombre de participations')->numeric()->minValue(1)->default(1)->required(),
                 TextInput::make('validity_days')->label('Validité (jours)')->numeric()->minValue(1)->helperText('Vide = sans expiration'),
                 TextInput::make('currency')->label('Devise')->default('XOF')->required()->maxLength(3),
                 CheckboxList::make('modes')->label('Modes proposés')->required()->options([
-                    'presentiel' => 'Présentiel (studio)',
-                    'distance' => 'À distance',
+                    'presentiel' => 'Sur place',
+                    'distance' => 'En ligne',
                 ])->default(['presentiel', 'distance']),
                 TextInput::make('sort_order')->label('Ordre d’affichage')->numeric()->default(0),
             ]),
             Section::make('Options')->columns(3)->columnSpanFull()->schema([
-                Toggle::make('includes_announcement')->label('Annonce vidéo par Bovann'),
+                Toggle::make('includes_announcement')->label('Annonce vidéo / communication'),
                 Toggle::make('is_featured')->label('Mise en avant (« populaire »)'),
                 Toggle::make('is_active')->label('En vente')->default(true),
             ]),
@@ -75,9 +75,9 @@ class PackageResource extends Resource
             ->columns([
                 TextColumn::make('name')->label('Formule')->description(fn (Package $r) => $r->tagline)->searchable(),
                 TextColumn::make('price')->label('Prix')->formatStateUsing(fn ($state, Package $r) => $r->formattedPrice())->sortable(),
-                TextColumn::make('sessions_count')->label('Lives'),
+                TextColumn::make('sessions_count')->label('Participations'),
                 TextColumn::make('validity_days')->label('Validité')->suffix(' j')->placeholder('—'),
-                TextColumn::make('modes')->label('Modes')->badge()->formatStateUsing(fn ($state) => $state === 'presentiel' ? 'Présentiel' : 'Distance'),
+                TextColumn::make('modes')->label('Modes')->badge()->formatStateUsing(fn ($state) => $state === 'presentiel' ? 'Sur place' : 'En ligne'),
                 IconColumn::make('includes_announcement')->label('Annonce')->boolean(),
                 IconColumn::make('is_featured')->label('Populaire')->boolean(),
                 ToggleColumn::make('is_active')->label('En vente'),

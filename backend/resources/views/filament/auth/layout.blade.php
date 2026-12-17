@@ -1,4 +1,4 @@
-{{-- Mise en page de la connexion régie : même squelette que layouts.site (gabarit Audicast), avec Livewire pour le formulaire Filament. --}}
+{{-- Mise en page de la connexion à l’administration : même squelette que layouts.site (gabarit Audicast), avec Livewire pour le formulaire Filament. --}}
 <!doctype html>
 <html class="no-js" lang="fr">
 <head>
@@ -8,7 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#051821">
-    <title>Connexion régie · {{ $ocd['brand'] }}</title>
+    <title>Connexion administration · {{ $eglise['nom'] }}</title>
 
     <link rel="icon" href="{{ asset('images/brand/favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
@@ -22,11 +22,10 @@
 
     @include('partials.mobile-menu')
     @include('partials.sidemenu')
-    @include('partials.choice')
     @include('partials.header')
 
     <main id="contenu">
-        @include('partials.page-header', ['title' => 'Régie '.$ocd['brand'], 'crumb' => 'Connexion régie'])
+        @include('partials.page-header', ['title' => 'Administration', 'crumb' => 'Connexion']) 
 
         {{ $slot }}
     </main>

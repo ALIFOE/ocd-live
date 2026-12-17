@@ -9,7 +9,7 @@ use Throwable;
 
 /**
  * Enregistre les signaux de comportement (vues, clics Appeler/WhatsApp,
- * étapes de réservation). Ne doit jamais casser le parcours : erreurs avalées.
+ * étapes d'inscription). Ne doit jamais casser le parcours : erreurs avalées.
  */
 class Tracker
 {

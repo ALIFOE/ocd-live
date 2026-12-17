@@ -1,25 +1,52 @@
-# OCD Live — plateforme de réservation de lives
+# Église Baptiste SHALOM — site et gestion des inscriptions
 
-Chaîne de télé-achat africaine à la demande (Bovann Group · House of Challenge).
-Ce dépôt contient **un seul backend** qui sert à la fois :
+Site officiel de l’**Église Baptiste SHALOM** (Convention Baptiste du Togo · Association AGAPE) :
+présentation de l’église, événements, prédications, dons et **inscriptions en ligne aux événements**
+avec paiement Mobile Money.
 
-- le **site web** (thème Audicast, Blade + Bootstrap) : intro animée du logo sur l’accueil, puis les deux choix « à distance / en présentiel » ;
-- l’**administration / régie** (Filament) pour Bovann Group ;
-- l’**API v1** consommée par le parcours de réservation du site **et** par la future application mobile iOS / Android.
+Ce dépôt contient **un seul backend Laravel** qui sert à la fois :
+
+- le **site public** (thème Audicast adapté, Blade + Bootstrap) : accueil, Notre église, Événements,
+  Prédications, Dons, FAQ, Contact, Conditions générales, Confidentialité ;
+- le **parcours d’inscription** (`/inscription`) : choix de la participation (sur place / en ligne),
+  de la date, de la formule, puis coordonnées ; suivi sans compte via `/inscription/{référence}` ;
+- l’**administration** (Filament) pour l’équipe de l’église : inscriptions, paiements, formules,
+  horaires des événements, églises locales & groupes, messages de contact ;
+- l’**API v1** (`/api/v1`) consommée par le site **et** par la future application mobile.
 
 ```
 ocd-live/
 ├── backend/          Laravel 13 · PHP 8.3 · Filament 5 · Sanctum
-│   ├── app/Services/Booking     moteur de réservation (créneaux, blocage 10 min, états)
-│   ├── app/Services/Payments    paiement : manuel (lancement) + CinetPay (agrégateur)
-│   ├── app/Filament             administration (réservations, paiements, studio, formules)
-│   ├── routes/api.php           API v1 (site + mobile)
-│   └── tests/Feature            tests du parcours complet
+│   ├── config/eglise.php       textes du site (identité, cultes, ministères, événements, dons, FAQ, contact)
+│   ├── config/ocdlive.php      réglages techniques (modes, délais, paiements, contacts, pays)
+│   ├── app/Services/Booking    moteur d’inscription (horaires, blocage 10 min, états)
+│   ├── app/Services/Payments   paiement : manuel (T-Money / Flooz) + CinetPay (agrégateur)
+│   ├── app/Filament            administration (inscriptions, paiements, formules, horaires)
+│   ├── routes/web.php          pages publiques et espace membre
+│   ├── routes/api.php          API v1 (site + mobile)
+│   └── tests/Feature           tests du parcours complet
 ├── docs/
-│   ├── API.md                   contrat de l’API pour l’application mobile
-│   └── DEPLOIEMENT.md           mise en production (VPS, file d’attente, cron, sauvegardes)
+│   ├── API.md                  contrat de l’API pour l’application mobile
+│   └── DEPLOIEMENT.md          mise en production (VPS, file d’attente, cron, sauvegardes)
 └── mobile/           (à venir) application Flutter iOS + Android
 ```
+
+## Adapter le contenu de l’église
+
+Tous les textes éditoriaux sont dans **`backend/config/eglise.php`**. Les mentions `[À COMPLÉTER]`
+signalent les informations à fournir par l’église :
+
+| Clé | À compléter |
+|---|---|
+| `pasteur`, `equipe` | nom du pasteur, titre, membres de l’équipe et responsables |
+| `ministeres` | responsables de chaque ministère (et jours de réunion si besoin) |
+| `predications` | nom du prédicateur et liens YouTube / audio réels |
+| `evenements` | dates, lieux, horaires et conditions d’entrée réels |
+| `dons` | numéros T-Money / Flooz, IBAN et régime fiscal |
+| `contact` | adresse exacte, quartier, téléphone, WhatsApp, e-mail, réseaux sociaux |
+
+Compléter aussi `backend/.env` : `OCD_CONTACT_*`, `OCD_ADMIN_EMAIL`, `OCD_MOMO_*` et `OCD_SOCIAL_*`
+(les numéros Mobile Money affichés sur le site viennent de `OCD_MOMO_*`).
 
 ## Démarrer en local (Windows / XAMPP ou autre)
 
@@ -29,9 +56,9 @@ Prérequis : PHP 8.3 avec les extensions `intl`, `pdo_mysql`, `gd`, `zip` ; Comp
 Créer la base et son utilisateur (console MySQL ou phpMyAdmin) :
 
 ```sql
-CREATE DATABASE ocdlive CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'ocdlive'@'localhost' IDENTIFIED BY 'un-mot-de-passe-solide';
-GRANT ALL PRIVILEGES ON ocdlive.* TO 'ocdlive'@'localhost';
+CREATE DATABASE shalom CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'shalom'@'localhost' IDENTIFIED BY 'un-mot-de-passe-solide';
+GRANT ALL PRIVILEGES ON shalom.* TO 'shalom'@'localhost';
 ```
 
 ```bash
@@ -39,8 +66,8 @@ cd backend
 composer install
 cp .env.example .env            # renseigner DB_PASSWORD, puis les numéros, e-mails…
 php artisan key:generate
-php artisan migrate --seed      # formules, horaires du studio, compte admin (mot de passe affiché)
-php artisan db:seed --class=DemoSeeder   # facultatif : réservations de démonstration
+php artisan migrate --seed      # formules, horaires, compte admin (mot de passe affiché)
+php artisan db:seed --class=DemoSeeder   # facultatif : inscriptions de démonstration
 php artisan serve
 ```
 
@@ -49,30 +76,37 @@ Sans MySQL sous la main, `DB_CONNECTION=sqlite` fonctionne aussi (fichier `datab
 - Site : http://127.0.0.1:8000
 - Administration : http://127.0.0.1:8000/admin
 - Tests : `php artisan test` (SQLite en mémoire, aucune base à préparer). Pour les rejouer sur MySQL / MariaDB,
-  créer une base `ocdlive_test` et lancer les tests avec `DB_CONNECTION=mariadb DB_DATABASE=ocdlive_test` dans l’environnement.
+  créer une base `shalom_test` et lancer les tests avec `DB_CONNECTION=mariadb DB_DATABASE=shalom_test` dans l’environnement.
 
 En local, les e-mails sont écrits dans `storage/logs/laravel.log` et les messages WhatsApp
 sont journalisés tant que `WHATSAPP_ENABLED=false`.
 
-## Ce qui est livré (MVP du 1er décembre)
+## Ce qui est livré
 
 | Bloc | Contenu |
 |---|---|
-| Choisir | Intro animée du logo, puis fenêtre à deux grands choix (à distance / en présentiel), 6 formules. `/?intro=1` rejoue l’intro |
-| Réserver | Formulaire sur une seule page : mode, date et heure (seuls les créneaux libres sont proposés, en temps réel), formule, coordonnées |
-| Bloquer | Créneau bloqué 10 min pendant le paiement ; **zéro double réservation** (verrou + index unique + contrainte PostgreSQL) |
+| Site public | Accueil, Notre église, Événements, Prédications, Dons, FAQ, Contact, pages légales |
+| S’inscrire | Formulaire en étapes : participation (sur place / en ligne), date et heure (places libres en temps réel), formule, précisions et coordonnées |
+| Bloquer | Place bloquée 10 min pendant le paiement ; **zéro double inscription** (verrou + index unique + contrainte PostgreSQL) |
 | Payer | T-Money / Flooz en mode manuel (référence vérifiée par l’équipe), CinetPay prêt à activer, webhooks signés et idempotents |
-| Valider | Validation éditoriale, refus, annulation, replanification, séance recréditée automatiquement |
+| Valider | Validation par l’équipe, refus, annulation, replanification, crédit d’inscription recrédité automatiquement |
 | Notifier | E-mail + WhatsApp + cloche de l’administration ; rappels J-3, J-1, H-2 ; fichier agenda (.ics) |
-| Préparer | Page de suivi sans compte, checklist, **test de connexion** caméra/micro/débit pour le live à distance |
-| Espace vendeur | Connexion par code e-mail (sans mot de passe), séances prépayées des packs |
+| Suivre | Page de suivi sans compte (`/inscription/{référence}`), checklist, test de connexion caméra/micro/débit pour la participation en ligne |
+| Espace membre | Connexion par code e-mail (sans mot de passe), mes inscriptions, crédits d’inscription, mon église locale / groupe |
+| Administration | Tableau de bord, inscriptions, paiements, formules, horaires hebdomadaires, fermetures, participants, messages |
 | Mesurer | Journal d’événements (clics Appeler / WhatsApp, étapes du parcours) pour le futur fil « Découvrir » |
 
-## Points à fournir par Bovann Group
+## Points à fournir par l’église
 
-1. **Prix définitifs** des 5 formules autres que la séance unique (15 000 FCFA) — modifiables dans *Administration › Formules*.
-2. **Numéros T-Money / Flooz** et nom du compte à afficher (`.env`).
-3. **Horaires et capacité du studio** — *Administration › Horaires du studio* (par défaut : lundi–samedi, 5 lives/jour).
-4. **Compte marchand** chez un agrégateur (RCCM, NIF, RIB) pour activer le paiement automatique.
-5. **WhatsApp Business** : numéro, jeton Meta et modèles de messages approuvés.
-6. Photos réelles du studio pour remplacer les images de démonstration du thème.
+1. **Informations de contact réelles** : adresse exacte et quartier, téléphone, WhatsApp, e-mail, horaires du secrétariat.
+2. **Équipe** : nom du pasteur et des responsables (pasteur, anciens, louange, jeunes, enfants, femmes, hommes, diaconie).
+3. **Numéros T-Money / Flooz** et nom du compte à afficher (`OCD_MOMO_*` dans `.env`).
+4. **Prix et intitulés définitifs** des formules d’inscription — modifiables dans *Administration › Formules*
+   (valeurs de départ : inscription simple 5 000 FCFA, couple 8 000 FCFA, jeune 2 000 FCFA, en ligne 3 000 FCFA,
+   retraite des jeunes 10 000 FCFA, séminaire des couples 15 000 FCFA, carte 4 places 15 000 FCFA).
+5. **Horaires et capacité réels** des événements — *Administration › Horaires* (par défaut : lundi–samedi, 5 horaires par jour).
+6. **Prédications** : liens YouTube / fichiers audio et visuels des séries.
+7. **Réseaux sociaux** et éventuelle chaîne YouTube.
+8. **Compte marchand** chez un agrégateur (RCCM, NIF, RIB) pour activer le paiement automatique,
+   et **WhatsApp Business** (numéro, jeton Meta, modèles de messages approuvés).
+9. **Photos réelles** du temple et des événements pour remplacer les images de démonstration du thème.

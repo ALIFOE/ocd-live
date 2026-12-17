@@ -28,7 +28,7 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Clients';
+    protected static string|UnitEnum|null $navigationGroup = 'Participants';
 
     public static function getNavigationBadge(): ?string
     {

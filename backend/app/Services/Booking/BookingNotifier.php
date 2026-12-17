@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Throwable;
 
-/** Point unique d'envoi : vendeur d'un côté, équipe Bovann Group de l'autre. */
+/** Point unique d'envoi : participant d'un côté, équipe de l'église de l'autre. */
 class BookingNotifier
 {
     public function vendor(Booking $booking, string $event, ?string $detail = null): void
@@ -48,7 +48,7 @@ class BookingNotifier
         });
     }
 
-    /** Une notification ratée ne doit jamais annuler une réservation ou un paiement. */
+    /** Une notification ratée ne doit jamais annuler une inscription ou un paiement. */
     private function safely(callable $send): void
     {
         try {

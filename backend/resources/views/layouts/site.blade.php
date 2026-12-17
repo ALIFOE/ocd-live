@@ -5,19 +5,18 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@hasSection('title')@yield('title') · @endif{{ $ocd['brand'] }} — Télé-achat en direct</title>
-    <meta name="description" content="@yield('description', 'Réservez votre live de 1 h 30 au studio OCD Live à Lomé ou à distance, et vendez vos produits en direct sur House of Challenge.')">
+    <title>@hasSection('title')@yield('title') · @endif{{ $eglise['nom'] }} — {{ $eglise['convention'] }}</title>
+    <meta name="description" content="@yield('description', $eglise['nom'].' — '.$eglise['convention'].', '.$eglise['association'].'. Horaires des cultes, prédications, événements et contact à Lomé, Togo.')">
     <meta name="theme-color" content="#051821">
     <link rel="canonical" href="{{ url()->current() }}">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="{{ $ocd['brand'] }}">
-    <meta property="og:title" content="@yield('title', $ocd['brand'].' — Télé-achat en direct')">
-    <meta property="og:description" content="@yield('description', 'Le marketing avant la vente : présentez vos produits en direct à toute l’Afrique.')">
+    <meta property="og:site_name" content="{{ $eglise['nom'] }}">
+    <meta property="og:title" content="@yield('title', $eglise['nom'].' — '.$eglise['convention'])">
+    <meta property="og:description" content="@yield('description', $eglise['slogan'].'. Une maison de paix, une famille en Christ à Lomé, Togo.')">
     <meta property="og:image" content="{{ asset('assets/img/hero/hero-3-1.jpg') }}">
 
     <link rel="icon" href="{{ asset('images/brand/favicon.svg') }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 
     <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
@@ -33,7 +32,6 @@
 
     @include('partials.mobile-menu')
     @include('partials.sidemenu')
-    @include('partials.choice')
     @include('partials.header')
 
     <main id="contenu">
@@ -53,7 +51,7 @@
     @include('partials.footer')
 
     <a href="#" class="scrollToTop scroll-btn" aria-label="Haut de page"><i class="far fa-arrow-up"></i></a>
-    <a href="https://wa.me/{{ $ocd['contact']['whatsapp'] }}?text={{ rawurlencode('Bonjour OCD Live, j’ai une question sur les lives.') }}"
+    <a href="https://wa.me/{{ $eglise['contact']['whatsapp'] }}?text={{ rawurlencode('Bonjour, j’ai une question à propos de l’Église Baptiste SHALOM.') }}"
        class="ocd-wa" target="_blank" rel="noopener" data-event="cta_whatsapp" aria-label="Nous écrire sur WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>

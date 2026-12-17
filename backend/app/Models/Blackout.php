@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** Période de fermeture du studio (jour férié, maintenance, événement privé…). */
+/** Période de fermeture (jour férié, retraite, événement privé…). */
 class Blackout extends Model
 {
     protected $fillable = ['starts_on', 'ends_on', 'reason'];

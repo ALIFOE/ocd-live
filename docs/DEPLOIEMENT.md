@@ -18,15 +18,16 @@ ou à la main avec la recette ci-dessous.
 ## `.env` de production (extrait)
 
 ```
+APP_NAME="Église Baptiste SHALOM"
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://ocdlive.tg
+APP_URL=https://eglise-shalom.tg
 APP_LOCALE=fr
 
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
-DB_DATABASE=ocdlive
-DB_USERNAME=ocdlive
+DB_DATABASE=shalom
+DB_USERNAME=shalom
 DB_PASSWORD=********
 
 CACHE_STORE=redis
@@ -35,10 +36,11 @@ SESSION_DRIVER=redis
 SESSION_SECURE_COOKIE=true
 
 MAIL_MAILER=smtp            # ou resend / postmark / ses
-MAIL_FROM_ADDRESS=reservations@ocdlive.tg
+MAIL_FROM_ADDRESS=contact@eglise-shalom.tg
 ```
 
 Plus toutes les variables `OCD_*`, `CINETPAY_*`, `WHATSAPP_*` de `.env.example`.
+Ne pas oublier `OCD_PAYMENT_DRIVER`, `OCD_MOMO_*`, `OCD_CONTACT_WHATSAPP`, `OCD_ADMIN_EMAIL`.
 
 ## Déploiement
 
@@ -52,12 +54,13 @@ php artisan queue:restart
 ```
 
 Première installation : `php artisan db:seed --force` (formules, horaires, compte admin dont le mot de passe s’affiche une fois).
+Penser à changer le mot de passe admin après la première connexion.
 
-## Supervisor (`/etc/supervisor/conf.d/ocdlive-worker.conf`)
+## Supervisor (`/etc/supervisor/conf.d/shalom-worker.conf`)
 
 ```
-[program:ocdlive-worker]
-command=php /var/www/ocdlive/backend/artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+[program:shalom-worker]
+command=php /var/www/shalom/backend/artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
 numprocs=2
 autostart=true
 autorestart=true
@@ -68,10 +71,10 @@ stopwaitsecs=3600
 ## Cron
 
 ```
-* * * * * cd /var/www/ocdlive/backend && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /var/www/shalom/backend && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-Il libère les créneaux non payés (chaque minute) et envoie les rappels J-3 / J-1 / H-2 (toutes les 5 minutes).
+Il libère les places non payées (chaque minute) et envoie les rappels J-3 / J-1 / H-2 (toutes les 5 minutes).
 
 ## Nginx
 
@@ -86,7 +89,7 @@ cache long sur `/assets`, `/css`, `/js`, `/images`.
 ## Paiement automatique (dès que le compte marchand est ouvert)
 
 1. Renseigner `CINETPAY_API_KEY`, `CINETPAY_SITE_ID`, `CINETPAY_SECRET_KEY`.
-2. Déclarer l’URL de notification : `https://ocdlive.tg/api/webhooks/payments/cinetpay`.
+2. Déclarer l’URL de notification : `https://eglise-shalom.tg/api/webhooks/payments/cinetpay`.
 3. Passer `OCD_PAYMENT_DRIVER=cinetpay`, puis `php artisan optimize`.
 4. Faire un paiement réel de test de bout en bout **avant** d’annoncer l’ouverture (Gate 2).
 

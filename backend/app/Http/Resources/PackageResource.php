@@ -21,7 +21,7 @@ class PackageResource extends JsonResource
             'price' => $this->price,
             'currency' => $this->currency,
             'price_label' => $this->formattedPrice(),
-            'unit_price_label' => $this->sessions_count > 1 ? Money::format($this->unitPrice(), $this->currency).' / live' : null,
+            'unit_price_label' => $this->sessions_count > 1 ? Money::format($this->unitPrice(), $this->currency).' / participation' : null,
             'validity_days' => $this->validity_days,
             'modes' => $this->modes,
             'features' => $this->features ?? [],

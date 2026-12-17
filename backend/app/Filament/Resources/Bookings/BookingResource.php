@@ -28,15 +28,15 @@ class BookingResource extends Resource
 {
     protected static ?string $model = Booking::class;
 
-    protected static ?string $modelLabel = 'réservation';
+    protected static ?string $modelLabel = 'inscription';
 
-    protected static ?string $pluralModelLabel = 'réservations';
+    protected static ?string $pluralModelLabel = 'inscriptions';
 
     protected static ?string $recordTitleAttribute = 'reference';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Réservations';
+    protected static string|UnitEnum|null $navigationGroup = 'Inscriptions';
 
     protected static ?int $navigationSort = 1;
 
@@ -56,7 +56,7 @@ class BookingResource extends Resource
 
     public static function getNavigationBadgeTooltip(): string
     {
-        return 'Paiements à vérifier et lives à valider';
+        return 'Paiements à vérifier et inscriptions à valider';
     }
 
     public static function getGloballySearchableAttributes(): array
@@ -75,8 +75,8 @@ class BookingResource extends Resource
             ->defaultSort('starts_at')
             ->columns([
                 TextColumn::make('reference')->label('Réf.')->searchable()->copyable()->weight('bold'),
-                TextColumn::make('starts_at')->label('Live (heure de Lomé)')->dateTime('D d/m/Y · H:i', self::TZ)->sortable(),
-                TextColumn::make('business.name')->label('Business')->description(fn (Booking $r) => $r->business->activity)->searchable(),
+                TextColumn::make('starts_at')->label('Date (heure de Lomé)')->dateTime('D d/m/Y · H:i', self::TZ)->sortable(),
+                TextColumn::make('business.name')->label('Église locale / groupe')->description(fn (Booking $r) => $r->business->activity)->searchable(),
                 TextColumn::make('user.phone')->label('Téléphone')->searchable()->toggleable(),
                 TextColumn::make('mode')->label('Mode')->badge(),
                 TextColumn::make('country')->label('Pays')->formatStateUsing(fn (string $state) => config('ocdlive.countries.'.$state, $state))->toggleable(),
@@ -88,8 +88,8 @@ class BookingResource extends Resource
             ->filters([
                 SelectFilter::make('status')->label('Statut')->options(BookingStatus::options())->multiple(),
                 SelectFilter::make('mode')->label('Mode')->options([
-                    BookingMode::Presentiel->value => 'Présentiel',
-                    BookingMode::Distance->value => 'À distance',
+                    BookingMode::Presentiel->value => 'Sur place',
+                    BookingMode::Distance->value => 'En ligne',
                 ]),
                 Filter::make('period')
                     ->schema([
@@ -112,25 +112,25 @@ class BookingResource extends Resource
     {
         return $schema->components([
             Grid::make(3)->columnSpanFull()->schema([
-                Section::make('Le live')->columnSpan(2)->columns(2)->schema([
+                Section::make('L’événement')->columnSpan(2)->columns(2)->schema([
                     TextEntry::make('status')->label('Statut')->badge(),
-                    TextEntry::make('mode')->label('Mode')->badge(),
+                    TextEntry::make('mode')->label('Participation')->badge(),
                     TextEntry::make('starts_at')->label('Début (Lomé)')->dateTime('l d F Y · H:i', self::TZ),
                     TextEntry::make('ends_at')->label('Fin (Lomé)')->dateTime('H:i', self::TZ),
                     TextEntry::make('package.name')->label('Formule'),
                     TextEntry::make('country')->label('Depuis')->formatStateUsing(fn (string $state) => config('ocdlive.countries.'.$state, $state)),
-                    TextEntry::make('products')->label('Produits à présenter')->columnSpanFull(),
-                    TextEntry::make('notes')->label('Message du vendeur')->placeholder('—')->columnSpanFull(),
+                    TextEntry::make('products')->label('Précisions')->columnSpanFull(),
+                    TextEntry::make('notes')->label('Message du participant')->placeholder('—')->columnSpanFull(),
                     TextEntry::make('admin_notes')->label('Note interne')->placeholder('—')->columnSpanFull(),
                 ]),
-                Section::make('Vendeur')->columnSpan(1)->schema([
+                Section::make('Participant')->columnSpan(1)->schema([
                     TextEntry::make('user.name')->label('Contact'),
                     TextEntry::make('user.phone')->label('Téléphone')->url(fn (Booking $r) => 'tel:'.$r->user->phone),
                     TextEntry::make('user.email')->label('E-mail')->copyable(),
-                    TextEntry::make('business.name')->label('Business'),
-                    TextEntry::make('business.activity')->label('Activité'),
-                    TextEntry::make('business.address')->label('Adresse affichée')->placeholder('—'),
-                    TextEntry::make('business.public_phone')->label('Téléphone affiché'),
+                    TextEntry::make('business.name')->label('Église locale / groupe'),
+                    TextEntry::make('business.activity')->label('Ministère / fonction'),
+                    TextEntry::make('business.address')->label('Ville / adresse')->placeholder('—'),
+                    TextEntry::make('business.public_phone')->label('Téléphone'),
                     TextEntry::make('business.whatsapp')->label('WhatsApp')->placeholder('—')
                         ->url(fn (Booking $r) => $r->business->whatsapp ? 'https://wa.me/'.preg_replace('/\D/', '', $r->business->whatsapp) : null, true),
                 ]),

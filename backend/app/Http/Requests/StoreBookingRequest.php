@@ -61,18 +61,18 @@ class StoreBookingRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'mode' => 'mode de live',
-            'starts_at' => 'créneau',
+            'mode' => 'mode de participation',
+            'starts_at' => 'date',
             'package' => 'formule',
             'country' => 'pays',
-            'products' => 'produits à présenter',
+            'products' => 'précisions',
             'contact.name' => 'nom',
             'contact.email' => 'e-mail',
             'contact.phone' => 'téléphone',
-            'business.name' => 'nom du business',
-            'business.activity' => 'activité',
-            'business.address' => 'adresse',
-            'business.public_phone' => 'téléphone affiché à l’écran',
+            'business.name' => 'église locale ou groupe',
+            'business.activity' => 'ministère / fonction',
+            'business.address' => 'ville / adresse',
+            'business.public_phone' => 'téléphone',
             'business.whatsapp' => 'WhatsApp',
             'consent_recording' => 'consentement à l’enregistrement',
             'accept_terms' => 'conditions générales',
@@ -82,7 +82,7 @@ class StoreBookingRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'consent_recording.accepted' => 'Vous devez accepter l’enregistrement et la diffusion de votre image pour passer en direct.',
+            'consent_recording.accepted' => 'Vous devez accepter les conditions de participation et, le cas échéant, la diffusion de votre image.',
             'accept_terms.accepted' => 'Vous devez accepter les conditions générales.',
             'contact.phone.regex' => 'Numéro de téléphone invalide (ex. +228 90 12 34 56).',
             'business.public_phone.regex' => 'Numéro de téléphone invalide (ex. +228 90 12 34 56).',

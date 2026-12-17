@@ -22,13 +22,13 @@ class BlackoutResource extends Resource
 
     protected static ?string $modelLabel = 'fermeture';
 
-    protected static ?string $pluralModelLabel = 'fermetures du studio';
+    protected static ?string $pluralModelLabel = 'dates de fermeture';
 
     protected static ?string $navigationLabel = 'Fermetures';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNoSymbol;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Studio';
+    protected static string|UnitEnum|null $navigationGroup = 'Horaires';
 
     public static function form(Schema $schema): Schema
     {

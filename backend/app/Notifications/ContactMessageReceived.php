@@ -26,7 +26,7 @@ class ContactMessageReceived extends Notification implements ShouldQueue
         $m = $this->message;
 
         return (new MailMessage)
-            ->subject('[OCD Live] Nouveau message : '.($m->subject ?: $m->name))
+            ->subject('['.config('ocdlive.brand').'] Nouveau message : '.($m->subject ?: $m->name))
             ->replyTo($m->email ?: config('mail.from.address'))
             ->line('De : '.$m->name.' · '.($m->email ?: '—').' · '.($m->phone ?: '—'))
             ->line($m->message);

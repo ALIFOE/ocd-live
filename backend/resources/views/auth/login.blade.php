@@ -1,10 +1,10 @@
 @extends('layouts.site')
 
-@section('title', 'Connexion vendeur')
+@section('title', 'Connexion')
 @section('hide_cta', true)
 
 @section('content')
-    @include('partials.page-header', ['title' => 'Espace vendeur', 'crumb' => 'Connexion'])
+    @include('partials.page-header', ['title' => 'Mon espace', 'crumb' => 'Connexion'])
 
     <div class="vs-checkout-wrapper space">
         <div class="container">
@@ -15,7 +15,7 @@
                             <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Sans mot de passe</span>
                             @if (! $email)
                                 <h2 class="sec-title h3 mb-2">Recevez un code par e-mail</h2>
-                                <p class="mb-0">Utilisez l’e-mail de vos réservations.</p>
+                                <p class="mb-0">Utilisez l’e-mail indiqué lors de votre inscription.</p>
                             @else
                                 <h2 class="sec-title h3 mb-2">Saisissez votre code</h2>
                                 <p class="mb-0">Envoyé à <strong>{{ $email }}</strong> · valable 10 minutes.</p>
@@ -48,7 +48,7 @@
                                 <button type="submit" class="ocd-link">Renvoyer un code</button>
                             </form>
                         @endif
-                        <p class="ocd-note mb-0">Pas encore de compte ? Il est créé à votre première réservation.</p>
+                        <p class="ocd-note mb-0">Pas encore de compte ? Il est créé à votre première inscription.</p>
                     </div>
                 </div>
             </div>

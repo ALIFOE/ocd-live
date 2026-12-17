@@ -50,7 +50,7 @@ class Booking extends Model
     {
         do {
             // Sans 0/O/1/I pour être dicté au téléphone sans erreur.
-            $ref = 'OCD-'.collect(range(1, 6))
+            $ref = 'SHL-'.collect(range(1, 6))
                 ->map(fn () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[random_int(0, 31)])
                 ->implode('');
         } while (static::where('reference', $ref)->exists());
@@ -103,7 +103,7 @@ class Booking extends Model
         return $query->whereIn('status', BookingStatus::scheduled());
     }
 
-    /* ----- Fuseau horaire : stockage UTC, affichage heure du studio ----- */
+    /* ----- Fuseau horaire : stockage UTC, affichage heure de Lomé ----- */
 
     public function localStart(): CarbonImmutable
     {
@@ -164,7 +164,7 @@ class Booking extends Model
     public function modeLabel(): string
     {
         return $this->mode === BookingMode::Distance
-            ? 'À distance depuis '.$this->countryName()
-            : 'En présentiel au studio';
+            ? 'En ligne depuis '.$this->countryName()
+            : 'Sur place';
     }
 }

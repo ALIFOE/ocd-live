@@ -14,7 +14,7 @@ enum UserRole: string implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Vendor => 'Vendeur (client OCD)',
+            self::Vendor => 'Participant',
             self::Admin => 'Administrateur',
             self::Regisseur => 'Régisseur',
             self::Animateur => 'Animateur / animatrice',

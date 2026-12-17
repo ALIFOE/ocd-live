@@ -41,7 +41,7 @@ class BookingPaymentController extends Controller
         $payment = $booking->payment;
 
         if (! $payment || ! $booking->needsPayment() || ! $booking->holdIsActive()) {
-            throw ValidationException::withMessages(['payment' => 'Cette réservation n’attend pas de paiement en ligne.']);
+            throw ValidationException::withMessages(['payment' => 'Cette inscription n’attend pas de paiement en ligne.']);
         }
 
         $gateway = $this->payments->driver($payment->provider);

@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
-@section('title', 'Réserver mon live')
-@section('description', 'Réservez votre live OCD Live en une page : mode, date, heure, formule et vos coordonnées. Créneau bloqué pendant le paiement Mobile Money.')
+@section('title', 'Inscription à un événement')
+@section('description', 'Inscrivez-vous en une page à un événement de l’Église Baptiste SHALOM : participation sur place ou en ligne, date, heure, formule et vos coordonnées. Place bloquée pendant le paiement Mobile Money.')
 @section('hide_cta', true)
 
 @php
@@ -17,11 +17,10 @@
 @endphp
 
 @section('content')
-    @include('partials.page-header', ['title' => 'Réserver mon live', 'crumb' => 'Réservation'])
+    @include('partials.page-header', ['title' => 'Inscription à un événement', 'crumb' => 'Inscription'])
 
     <script type="application/json" id="booking-data">{!! Js::encode($bootstrap) !!}</script>
 
-    {{-- Mise en page de la page « checkout » du thème --}}
     <div class="vs-checkout-wrapper space-top space-extra-bottom">
         <div class="container">
             <form id="booking-form" class="woocommerce-checkout ocd-form" novalidate>
@@ -29,30 +28,30 @@
 
                 <div class="row gx-60">
                     <div class="col-lg-6">
-                        <h2 class="h4">Votre live</h2>
+                        <h2 class="h4">Votre participation</h2>
                         <div class="row">
                             <div class="col-12 form-group">
-                                <select class="form-select" id="f-mode" data-field="mode" required aria-label="Mode du live">
-                                    <option value="" disabled @selected(! $preset['mode'])>Mode du live *</option>
-                                    <option value="distance" @selected($preset['mode'] === 'distance')>À distance (depuis chez vous)</option>
-                                    <option value="presentiel" @selected($preset['mode'] === 'presentiel')>En présentiel (studio de Lomé)</option>
+                                <select class="form-select" id="f-mode" data-field="mode" required aria-label="Mode de participation">
+                                    <option value="" disabled @selected(! $preset['mode'])>Mode de participation *</option>
+                                    <option value="presentiel" @selected($preset['mode'] === 'presentiel')>Sur place (au temple)</option>
+                                    <option value="distance" @selected($preset['mode'] === 'distance')>En ligne (visioconférence)</option>
                                 </select>
                             </div>
                             <div class="col-md-6 form-group">
-                                <select class="form-select" id="f-date" required aria-label="Date du live">
+                                <select class="form-select" id="f-date" required aria-label="Date de l’événement">
                                     <option value="">Chargement des dates…</option>
                                 </select>
                             </div>
                             <div class="col-md-6 form-group">
-                                <select class="form-select" id="f-time" data-field="starts_at" required disabled aria-label="Heure du live">
+                                <select class="form-select" id="f-time" data-field="starts_at" required disabled aria-label="Heure">
                                     <option value="">Heure *</option>
                                 </select>
                             </div>
                             <div class="col-12 form-group">
-                                <select class="form-select" id="f-offer" data-field="package" required aria-label="Formule"></select>
+                                <select class="form-select" id="f-offer" data-field="package" required aria-label="Formule d’inscription"></select>
                             </div>
                             <div class="col-12 form-group">
-                                <textarea class="form-control" id="f-products" data-field="products" required minlength="3" maxlength="2000" placeholder="Produits que vous allez présenter * (ex. : beurre de karité 250 g à 3 000 FCFA)" aria-label="Produits présentés"></textarea>
+                                <textarea class="form-control" id="f-products" data-field="products" required minlength="3" maxlength="2000" placeholder="Précisions utiles * (nombre de participants, repas, besoins particuliers…)" aria-label="Précisions"></textarea>
                             </div>
                         </div>
                     </div>
@@ -77,23 +76,23 @@
                                 </select>
                             </div>
                             <div class="col-md-6 form-group">
-                                <input class="form-control" id="f-business" data-field="business.name" required maxlength="150" value="{{ $business?->name }}" placeholder="Nom du business *" aria-label="Nom du business">
+                                <input class="form-control" id="f-business" data-field="business.name" required maxlength="150" value="{{ $business?->name }}" placeholder="Église locale / groupe *" aria-label="Église locale ou groupe">
                             </div>
                             <div class="col-md-6 form-group">
-                                <input class="form-control" id="f-activity" data-field="business.activity" required maxlength="150" value="{{ $business?->activity }}" placeholder="Activité * (cosmétiques, pagnes…)" aria-label="Activité">
+                                <input class="form-control" id="f-activity" data-field="business.activity" required maxlength="150" value="{{ $business?->activity }}" placeholder="Ministère / fonction *" aria-label="Ministère ou fonction">
                             </div>
                             <div class="col-12 form-group">
-                                <input class="form-control" id="f-address" data-field="business.address" required maxlength="255" value="{{ $business?->address }}" placeholder="Adresse affichée à l’écran * (quartier, rue, repère)" aria-label="Adresse affichée à l’écran">
+                                <input class="form-control" id="f-address" data-field="business.address" required maxlength="255" value="{{ $business?->address }}" placeholder="Ville / adresse *" aria-label="Ville et adresse">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <h4 class="mt-4 pt-lg-2">Votre réservation</h4>
+                <h4 class="mt-4 pt-lg-2">Votre inscription</h4>
                 <table class="cart_table mb-20">
                     <thead>
                         <tr>
-                            <th>Mode</th>
+                            <th>Participation</th>
                             <th>Date</th>
                             <th>Heure</th>
                             <th>Formule</th>
@@ -101,7 +100,7 @@
                     </thead>
                     <tbody>
                         <tr class="cart_item">
-                            <td data-title="Mode"><strong class="product-quantity" id="sum-mode">—</strong></td>
+                            <td data-title="Participation"><strong class="product-quantity" id="sum-mode">—</strong></td>
                             <td data-title="Date" id="sum-date">—</td>
                             <td data-title="Heure" id="sum-time">—</td>
                             <td data-title="Formule" id="sum-package">—</td>
@@ -118,14 +117,14 @@
                 <div class="woocommerce-checkout-payment">
                     <div class="custom-checkbox">
                         <input type="checkbox" id="f-accept" data-field="accept_terms" required>
-                        <label for="f-accept">J’accepte les <a href="{{ route('terms') }}" target="_blank">conditions générales</a> et la diffusion de mon live (image, voix, replays).</label>
+                        <label for="f-accept">J’accepte les <a href="{{ route('terms') }}" target="_blank">conditions générales</a> et, le cas échéant, la diffusion de mon image pendant l’événement.</label>
                     </div>
                     <div class="form-row place-order">
-                        <button type="submit" class="vs-btn style2" id="btn-submit"><i class="fas fa-lock me-1"></i> Bloquer mon créneau</button>
+                        <button type="submit" class="vs-btn style2" id="btn-submit"><i class="fas fa-lock me-1"></i> Valider mon inscription</button>
                     </div>
-                    <p class="ocd-note" id="hold-note"><i class="fas fa-clock me-1"></i> Le créneau est gardé <strong>{{ $ocd['hold_minutes'] }} minutes</strong> pour vous, le temps de payer par T-Money ou Flooz.</p>
+                    <p class="ocd-note" id="hold-note"><i class="fas fa-clock me-1"></i> Votre place est gardée <strong>{{ $ocd['hold_minutes'] }} minutes</strong> le temps de régler par T-Money ou Flooz.</p>
                     @guest
-                        <p class="ocd-note mb-0">Séances prépayées ? <a href="{{ route('login') }}">Connectez-vous</a>.</p>
+                        <p class="ocd-note mb-0">Déjà inscrit ? <a href="{{ route('login') }}">Connectez-vous</a> pour retrouver vos inscriptions.</p>
                     @endguest
                 </div>
             </form>

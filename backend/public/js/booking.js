@@ -1,5 +1,5 @@
 /*
- * OCD Live — formulaire de réservation sur une seule page.
+ * Église Baptiste SHALOM — formulaire d’inscription à un événement sur une seule page.
  * Utilise exactement la même API (v1) que l'application mobile.
  */
 (function () {
@@ -93,7 +93,7 @@
         if (!date) { f.time.innerHTML = '<option value="">Heure *</option>'; return; }
         api('/availability/day?date=' + date).then(function (res) {
             var free = res.slots.filter(function (s) { return s.available; });
-            f.time.innerHTML = '<option value="">' + (free.length ? 'Heure *' : 'Plus de créneau ce jour-là') + '</option>' + res.slots.map(function (s) {
+            f.time.innerHTML = '<option value="">' + (free.length ? 'Heure *' : 'Plus de place ce jour-là') + '</option>' + res.slots.map(function (s) {
                 return '<option value="' + s.starts_at + '"' + (s.available ? '' : ' disabled') + ' data-label="' + s.local_start + ' – ' + s.local_end + '">'
                     + s.local_start + ' – ' + s.local_end + (s.available ? '' : ' (pris)') + '</option>';
             }).join('');
@@ -132,8 +132,8 @@
 
         var html = '<option value="" disabled>Formule *</option>';
         if (credits.length) {
-            html += '<optgroup label="Mes séances prépayées">' + credits.map(function (c) {
-                return '<option value="credit:' + c.id + '">' + esc(c.package) + ' — ' + c.remaining + ' restante' + (c.remaining > 1 ? 's' : '') + '</option>';
+            html += '<optgroup label="Mes crédits d’inscription">' + credits.map(function (c) {
+                return '<option value="credit:' + c.id + '">' + esc(c.package) + ' — ' + c.remaining + ' restant' + (c.remaining > 1 ? 's' : '') + '</option>';
             }).join('') + '</optgroup><optgroup label="Nouvelle formule">';
         }
         html += packages.map(function (p) {
@@ -153,7 +153,7 @@
         var timeOption = f.time.options[f.time.selectedIndex];
         var dateOption = f.date.options[f.date.selectedIndex];
         var offer = currentOffer();
-        $('#sum-mode').textContent = f.mode.value === 'presentiel' ? 'En présentiel' : (f.mode.value === 'distance' ? 'À distance' : '—');
+        $('#sum-mode').textContent = f.mode.value === 'presentiel' ? 'Sur place' : (f.mode.value === 'distance' ? 'En ligne' : '—');
         $('#sum-date').textContent = f.date.value && dateOption ? dayLabel(f.date.value) : '—';
         $('#sum-time').textContent = f.time.value && timeOption ? timeOption.getAttribute('data-label') + ' (Lomé)' : '—';
         $('#sum-package').textContent = offer ? offer.name : '—';
@@ -275,10 +275,10 @@
         submitting = true;
         var btn = $('#btn-submit');
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-1"></i> Réservation en cours…';
+        btn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-1"></i> Inscription en cours…';
 
         api('/bookings', { method: 'POST', body: payload }).then(function (res) {
-            btn.innerHTML = '<i class="fas fa-check me-1"></i> Créneau bloqué !';
+            btn.innerHTML = '<i class="fas fa-check me-1"></i> Place bloquée !';
             window.location.href = res.data.links.tracking;
         }).catch(function (err) {
             submitting = false;
@@ -289,7 +289,7 @@
             if (err.status === 409) {
                 loadTimes(f.date.value);
                 f.time.classList.add('is-invalid');
-                showError(body.message || 'Ce créneau vient d’être pris. Choisissez une autre heure.');
+                showError(body.message || 'Cette date vient d’être prise. Choisissez une autre heure.');
             } else if (err.status === 422 && body.errors) {
                 showFieldErrors(body.errors);
                 showError(body.message || 'Certaines informations sont à corriger.');

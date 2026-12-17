@@ -9,11 +9,11 @@
     $isPending = $status === BookingStatus::PendingPayment;
     $holdActive = $booking->holdIsActive();
     $canPay = $booking->needsPayment() || ($status === BookingStatus::Expired && $payment && $payment->status->value !== 'paid');
-    $waText = rawurlencode('Bonjour OCD Live, je vous écris pour ma réservation '.$booking->reference.'.');
+    $waText = rawurlencode('Bonjour Église Baptiste SHALOM, je vous écris pour mon inscription '.$booking->reference.'.');
     $holdSeconds = $booking->holdSecondsLeft();
 @endphp
 
-@section('title', 'Réservation '.$booking->reference)
+@section('title', 'Inscription '.$booking->reference)
 @section('hide_cta', true)
 
 @push('head')
@@ -21,7 +21,7 @@
 @endpush
 
 @section('content')
-    @include('partials.page-header', ['title' => 'Réservation '.$booking->reference, 'crumb' => 'Suivi'])
+    @include('partials.page-header', ['title' => 'Inscription '.$booking->reference, 'crumb' => 'Suivi'])
 
     <div class="vs-checkout-wrapper space-top space-extra-bottom ocd-booking-status"
          data-status="{{ $status->value }}"
@@ -57,7 +57,7 @@
 
                     @if ($isPending && $holdActive)
                         <div class="ocd-hold" id="hold-countdown">
-                            <h3 class="h5 mb-3"><i class="fas fa-lock me-1"></i> Créneau bloqué pour vous encore :</h3>
+                            <h3 class="h5 mb-3"><i class="fas fa-lock me-1"></i> Place bloquée pour vous encore :</h3>
                             <div class="countdown-style1">
                                 <div class="countdown-area">
                                     <div class="countdown-item"><p class="countdown-number" id="hold-min">{{ intdiv($holdSeconds, 60) }}</p><span class="countdown-label">min</span></div>
@@ -69,15 +69,15 @@
                         <div class="media-style3 ocd-state">
                             <div class="media-icon"><i class="fas fa-redo"></i></div>
                             <div class="media-body">
-                                <h4 class="media-title h5">Paiement reçu : choisissez un nouveau créneau</h4>
-                                <p class="media-text">Votre séance est créditée. <a href="{{ route('login') }}">Connectez-vous</a> pour réserver sans repayer.</p>
+                                <h4 class="media-title h5">Paiement reçu : choisissez une autre date</h4>
+                                <p class="media-text">Votre crédit d’inscription est disponible. <a href="{{ route('login') }}">Connectez-vous</a> pour vous inscrire sans repayer.</p>
                             </div>
                         </div>
                     @elseif ($isPending || $status === BookingStatus::Expired)
                         <div class="alert alert-warning">
                             <i class="fas fa-hourglass-end me-2"></i>
                             Délai de {{ $ocd['hold_minutes'] }} minutes dépassé. <strong>Déjà payé ?</strong> Saisissez quand même la référence ci-dessous.
-                            Sinon, <a href="{{ route('booking.wizard') }}">choisissez un autre créneau</a>.
+                            Sinon, <a href="{{ route('booking.wizard') }}">choisissez une autre date</a>.
                         </div>
                     @endif
 
@@ -96,7 +96,7 @@
                                 <div class="media-icon"><i class="fas fa-clipboard-check"></i></div>
                                 <div class="media-body">
                                     <h4 class="media-title h5">Paiement confirmé, validation en cours</h4>
-                                    <p class="media-text">L’équipe vérifie vos produits puis confirme votre live.</p>
+                                    <p class="media-text">L’équipe vérifie vos précisions puis confirme votre inscription.</p>
                                 </div>
                             </div>
                             @break
@@ -105,19 +105,21 @@
                             <div class="media-style3 ocd-state is-success">
                                 <div class="media-icon"><i class="fas fa-check-circle"></i></div>
                                 <div class="media-body">
-                                    <h4 class="media-title h5">Votre live est confirmé</h4>
-                                    <p class="media-text">Rappels 3 jours, 1 jour et 2 heures avant le direct.</p>
+                                    <h4 class="media-title h5">Votre inscription est confirmée</h4>
+                                    <p class="media-text">Rappels 3 jours, 1 jour et 2 heures avant l’événement.</p>
                                 </div>
                             </div>
                             <div class="ocd-checklist">
                                 <h3 class="h5">Votre checklist</h3>
                                 <div class="list-style2">
                                     <ul class="list-unstyled">
-                                        <li>Vos produits et leurs prix</li>
-                                        <li>Quelques photos de vos produits</li>
-                                        <li>Téléphone et adresse à afficher</li>
+                                        <li>Votre formule et le détail de votre participation</li>
+                                        <li>Le lieu et l’heure indiqués ci-dessus</li>
+                                        <li>Votre téléphone / WhatsApp pour être joint</li>
                                         @if ($booking->mode === BookingMode::Presentiel)
                                             <li>Arrivée 20 min avant : {{ $ocd['contact']['address'] }}</li>
+                                        @else
+                                            <li>Le lien de connexion vous sera envoyé avant l’événement</li>
                                         @endif
                                     </ul>
                                 </div>
@@ -129,7 +131,7 @@
                                         @if ($booking->connection_tested_at)
                                             Test de connexion réussi le {{ $booking->connection_tested_at->setTimezone($ocd['studio_timezone'])->translatedFormat('j F à H\hi') }}.
                                         @else
-                                            <strong>Test de connexion obligatoire</strong> (1 minute).
+                                            <strong>Test de connexion conseillé</strong> (1 minute).
                                         @endif
                                     </span>
                                     <a href="{{ $booking->connectionTestUrl() }}" class="vs-btn style2">Faire le test</a>
@@ -139,26 +141,26 @@
                         @case(BookingStatus::Live)
                             <div class="media-style3 ocd-state is-live">
                                 <div class="media-icon"><i class="fas fa-circle"></i></div>
-                                <div class="media-body"><h4 class="media-title h5">Vous êtes en direct !</h4><p class="media-text">Bonne vente.</p></div>
+                                <div class="media-body"><h4 class="media-title h5">L’événement est en cours !</h4><p class="media-text">Bonne participation.</p></div>
                             </div>
                             @break
                         @case(BookingStatus::Completed)
                             <div class="media-style3 ocd-state">
                                 <div class="media-icon"><i class="fas fa-flag-checkered"></i></div>
-                                <div class="media-body"><h4 class="media-title h5">Live terminé</h4><p class="media-text">Merci ! Réservez le prochain pour garder votre audience.</p></div>
+                                <div class="media-body"><h4 class="media-title h5">Événement terminé</h4><p class="media-text">Merci d’avoir participé ! Inscrivez-vous au prochain événement.</p></div>
                             </div>
-                            <a href="{{ route('booking.wizard', ['mode' => $booking->mode->value]) }}" class="vs-btn style2">Réserver un nouveau live</a>
+                            <a href="{{ route('booking.wizard', ['mode' => $booking->mode->value]) }}" class="vs-btn style2">M’inscrire à un autre événement</a>
                             @break
                         @case(BookingStatus::Refused)
                         @case(BookingStatus::Cancelled)
                             <div class="media-style3 ocd-state">
                                 <div class="media-icon"><i class="fas fa-ban"></i></div>
                                 <div class="media-body">
-                                    <h4 class="media-title h5">{{ $status === BookingStatus::Refused ? 'Réservation non retenue' : 'Réservation annulée' }}</h4>
+                                    <h4 class="media-title h5">{{ $status === BookingStatus::Refused ? 'Inscription non retenue' : 'Inscription annulée' }}</h4>
                                     <p class="media-text">
                                         {{ $booking->refusal_reason ?? $booking->cancellation_reason ?? 'Contactez-nous pour en savoir plus.' }}
                                         @if ($booking->credit_id)
-                                            La séance est recréditée : <a href="{{ route('login') }}">connectez-vous</a> pour choisir un autre créneau.
+                                            Le crédit d’inscription est recrédité : <a href="{{ route('login') }}">connectez-vous</a> pour choisir une autre date.
                                         @endif
                                     </p>
                                 </div>
@@ -220,10 +222,10 @@
                             @endif
 
                             @if ($isPending)
-                                <form method="POST" action="{{ route('bookings.cancel', $booking->reference) }}" class="mt-4" onsubmit="return confirm('Libérer ce créneau ?');">
+                                <form method="POST" action="{{ route('bookings.cancel', $booking->reference) }}" class="mt-4" onsubmit="return confirm('Libérer cette place ?');">
                                     @csrf
                                     @if ($key)<input type="hidden" name="cle" value="{{ $key }}">@endif
-                                    <button type="submit" class="ocd-link">Changer de créneau</button>
+                                    <button type="submit" class="ocd-link">Changer de date</button>
                                 </form>
                             @endif
                         </div>
@@ -235,16 +237,16 @@
                         <h3 class="h4 mb-2">Récapitulatif</h3>
                         <ul class="ocd-sum">
                             <li><span>Référence</span><strong>{{ $booking->reference }}</strong></li>
-                            <li><span>Business</span><strong>{{ $booking->business->name }}</strong></li>
+                            <li><span>Église locale / groupe</span><strong>{{ $booking->business->name }}</strong></li>
                             <li><span>Formule</span><strong>{{ $booking->package->name }}</strong></li>
-                            <li><span>Mode</span><strong>{{ $booking->mode->getLabel() }}</strong></li>
-                            <li><span>Paiement</span><strong>{{ $payment ? $payment->status->getLabel() : 'Séance prépayée' }}</strong></li>
+                            <li><span>Participation</span><strong>{{ $booking->mode->getLabel() }}</strong></li>
+                            <li><span>Paiement</span><strong>{{ $payment ? $payment->status->getLabel() : 'Crédit d’inscription' }}</strong></li>
                         </ul>
                         @if ($payment)
                             <div class="ocd-sum-total"><span>Montant</span><strong>{{ $payment->formattedAmount() }}</strong></div>
                         @endif
-                        <p class="ocd-note"><strong>Produits :</strong> {{ $booking->products }}</p>
-                        <p class="ocd-note"><i class="fas fa-bookmark me-1"></i> Gardez ce lien : il permet de suivre votre réservation sans compte.</p>
+                        <p class="ocd-note"><strong>Précisions :</strong> {{ $booking->products }}</p>
+                        <p class="ocd-note"><i class="fas fa-bookmark me-1"></i> Gardez ce lien : il permet de suivre votre inscription sans compte.</p>
                         <a href="https://wa.me/{{ $ocd['contact']['whatsapp'] }}?text={{ $waText }}" class="vs-btn style2 w-100 text-center mt-3" target="_blank" rel="noopener" data-event="cta_whatsapp">
                             <i class="fab fa-whatsapp me-1"></i> Besoin d’aide ?
                         </a>

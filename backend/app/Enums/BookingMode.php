@@ -13,8 +13,8 @@ enum BookingMode: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Presentiel => 'Présentiel',
-            self::Distance => 'À distance',
+            self::Presentiel => 'Sur place',
+            self::Distance => 'En ligne',
         };
     }
 
@@ -29,8 +29,8 @@ enum BookingMode: string implements HasColor, HasLabel
     public function description(): string
     {
         return match ($this) {
-            self::Presentiel => 'Vous venez au studio à Lomé : caméras, lumière et régie sont prêtes.',
-            self::Distance => 'Vous restez chez vous : une animatrice au studio vous accompagne en direct.',
+            self::Presentiel => 'Vous participez à l’événement sur place, au lieu indiqué.',
+            self::Distance => 'Vous participez à distance (visioconférence) : le lien vous est envoyé après confirmation.',
         };
     }
 }

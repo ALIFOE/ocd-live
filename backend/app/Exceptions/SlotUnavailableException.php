@@ -10,12 +10,12 @@ use RuntimeException;
 class SlotUnavailableException extends RuntimeException
 {
     public const MESSAGES = [
-        'taken' => 'Ce créneau vient d’être réservé par un autre vendeur. Choisissez un autre horaire.',
-        'before_opening' => 'Les réservations commencent le :date.',
-        'too_soon' => 'Ce créneau est trop proche : réservez au moins :hours h à l’avance.',
-        'beyond_horizon' => 'Ce créneau est trop loin dans le calendrier.',
-        'closed' => 'Le studio est fermé ce jour-là.',
-        'not_a_slot' => 'Cet horaire ne correspond à aucun créneau du studio.',
+        'taken' => 'Cette date vient d’être prise. Choisissez un autre horaire.',
+        'before_opening' => 'Les inscriptions commencent le :date.',
+        'too_soon' => 'Cette date est trop proche : inscrivez-vous au moins :hours h à l’avance.',
+        'beyond_horizon' => 'Cette date est trop loin dans le calendrier.',
+        'closed' => 'Aucun événement n’est prévu ce jour-là.',
+        'not_a_slot' => 'Cet horaire ne correspond à aucun événement programmé.',
         'busy' => 'Beaucoup de demandes en même temps : réessayez dans quelques secondes.',
     ];
 

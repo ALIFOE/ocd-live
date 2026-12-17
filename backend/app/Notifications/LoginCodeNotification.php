@@ -23,7 +23,7 @@ class LoginCodeNotification extends Notification implements ShouldQueue
         return (new MailMessage)
             ->subject('Votre code de connexion '.config('ocdlive.brand').' : '.$this->code)
             ->greeting('Votre code de connexion')
-            ->line('Saisissez ce code pour accéder à votre espace :')
+            ->line('Saisissez ce code pour accéder à votre espace membre :')
             ->line('**'.$this->code.'**')
             ->line('Il est valable 10 minutes. Si vous n’avez rien demandé, ignorez ce message.');
     }

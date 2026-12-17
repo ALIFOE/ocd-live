@@ -15,13 +15,12 @@ class PageController extends Controller
 {
     public function home(): View
     {
-        $timezone = config('ocdlive.studio_timezone');
+        $eglise = config('eglise');
 
         return view('pages.home', [
-            'packagesByMode' => $this->packagesByMode(Package::query()->active()->get(), limit: 3),
-            'faq' => array_slice(Faq::items(), 0, 5),
-            'opensOn' => CarbonImmutable::parse(config('ocdlive.opens_on'), $timezone)->startOfDay(),
-            'now' => CarbonImmutable::now($timezone),
+            'sermons' => collect($eglise['predications'])->sortByDesc('date')->take(3)->values(),
+            'evenements' => collect($eglise['evenements'])->sortBy('date')->take(3)->values(),
+            'faq' => collect($eglise['faq'])->flatten(1)->take(5)->values()->all(),
         ]);
     }
 
@@ -30,11 +29,27 @@ class PageController extends Controller
         return view('pages.concept');
     }
 
+    public function sermons(): View
+    {
+        $sermons = collect(config('eglise.predications'))->sortByDesc('date')->values();
+
+        return view('pages.predications', [
+            'sermons' => $sermons,
+            'featured' => $sermons->first(),
+        ]);
+    }
+
+    public function giving(): View
+    {
+        return view('pages.dons');
+    }
+
     public function pricing(): View
     {
         return view('pages.pricing', [
             'packagesByMode' => $this->packagesByMode(Package::query()->active()->get()),
-            'faq' => Faq::items('paiement'),
+            'faq' => Faq::items('inscriptions'),
+            'evenements' => collect(config('eglise.evenements'))->sortBy('date')->values(),
         ]);
     }
 
@@ -75,7 +90,7 @@ class PageController extends Controller
         return view('pages.privacy');
     }
 
-    /** Test caméra / micro / débit ; enregistré sur la réservation si la clé est fournie. */
+    /** Test caméra / micro / débit ; enregistré sur l'inscription si la clé est fournie. */
     public function connectionTest(Request $request): View
     {
         $booking = null;

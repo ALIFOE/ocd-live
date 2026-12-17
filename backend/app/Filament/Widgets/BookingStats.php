@@ -44,14 +44,14 @@ class BookingStats extends StatsOverviewWidget
 
         return [
             Stat::make('À traiter', $toReview)
-                ->description('Paiements à vérifier et lives à valider')
+                ->description('Paiements à vérifier et inscriptions à valider')
                 ->icon('heroicon-o-bell-alert')
                 ->color($toReview > 0 ? 'warning' : 'success'),
-            Stat::make('Lives aujourd’hui', $todayLives)
+            Stat::make('Inscriptions aujourd’hui', $todayLives)
                 ->description(ucfirst($today->translatedFormat('l j F')))
                 ->icon('heroicon-o-video-camera'),
-            Stat::make('Lives sur 7 jours', $weekLives)
-                ->description("Remplissage du studio : {$fill} %")
+            Stat::make('Inscriptions sur 7 jours', $weekLives)
+                ->description("Taux de remplissage des places : {$fill} %")
                 ->icon('heroicon-o-calendar-days')
                 ->color($fill >= 70 ? 'success' : 'gray'),
             Stat::make('Encaissé ce mois', Money::format($revenue))

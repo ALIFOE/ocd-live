@@ -45,7 +45,7 @@ class BookingFlowTest extends TestCase
         return array_replace_recursive([
             'mode' => 'presentiel',
             'starts_at' => self::SLOT,
-            'package' => 'seance-unique',
+            'package' => 'inscription-simple',
             'country' => 'TG',
             'products' => 'Beurre de karité, savon noir',
             'contact' => ['name' => 'Ama Mensah', 'email' => 'ama@example.com', 'phone' => '+228 90 11 22 33'],
@@ -85,7 +85,7 @@ class BookingFlowTest extends TestCase
 
         $this->assertSame(BookingStatus::PendingPayment, $booking->status);
         $this->assertNotNull($booking->hold_expires_at);
-        $this->assertSame(15000, $booking->payment->amount);
+        $this->assertSame(5000, $booking->payment->amount);
 
         // Un autre vendeur sur le même créneau : refus propre.
         $this->postJson('/api/v1/bookings', $this->payload(['contact' => ['email' => 'koffi@example.com']]))
@@ -137,7 +137,7 @@ class BookingFlowTest extends TestCase
 
     public function test_full_manual_payment_and_editorial_validation(): void
     {
-        $booking = $this->book(['package' => 'pack-4-seances']);
+        $booking = $this->book(['package' => 'carte-4-places']);
         $admin = User::where('role', UserRole::Admin)->first();
 
         $this->postJson("/api/v1/bookings/{$booking->reference}/payments/manual", [
@@ -172,7 +172,7 @@ class BookingFlowTest extends TestCase
 
     public function test_vendor_books_next_session_with_pack_credit(): void
     {
-        $booking = $this->book(['package' => 'pack-4-seances']);
+        $booking = $this->book(['package' => 'carte-4-places']);
         app(BookingService::class)->confirmPayment($booking->payment);
         $credit = $booking->refresh()->credit;
 
@@ -217,7 +217,7 @@ class BookingFlowTest extends TestCase
             $service->reschedule($booking, $taken->starts_at->toIso8601ZuluString());
         } finally {
             $service->reschedule($booking->refresh(), '2026-12-03T11:00:00Z');
-            $this->assertSame('studio:2026-12-03T11:00Z', $booking->refresh()->slot_lock);
+            $this->assertSame('evenement:2026-12-03T11:00Z', $booking->refresh()->slot_lock);
         }
     }
 
@@ -248,8 +248,8 @@ class BookingFlowTest extends TestCase
         });
 
         $reference = $booking->payment->reference;
-        $this->postJson('/api/webhooks/payments/fake', ['id' => $reference, 'amount' => 15000])->assertOk();
-        $this->postJson('/api/webhooks/payments/fake', ['id' => $reference, 'amount' => 15000])->assertOk()->assertJsonPath('duplicate', true);
+        $this->postJson('/api/webhooks/payments/fake', ['id' => $reference, 'amount' => 5000])->assertOk();
+        $this->postJson('/api/webhooks/payments/fake', ['id' => $reference, 'amount' => 5000])->assertOk()->assertJsonPath('duplicate', true);
 
         $this->assertSame(BookingStatus::ToValidate, $booking->refresh()->status);
         $this->assertSame(1, Credit::count());
@@ -318,44 +318,42 @@ class BookingFlowTest extends TestCase
         $this->postJson('/api/v1/bookings', ['mode' => 'presentiel'])
             ->assertStatus(422)
             ->assertJsonValidationErrors(['starts_at', 'contact.email', 'consent_recording'])
-            ->assertJsonPath('errors.consent_recording.0', 'Vous devez accepter l’enregistrement et la diffusion de votre image pour passer en direct.');
+            ->assertJsonPath('errors.consent_recording.0', 'Vous devez accepter les conditions de participation et, le cas échéant, la diffusion de votre image.');
     }
 
     public function test_public_pages_render(): void
     {
-        foreach (['/', '/le-concept', '/tarifs', '/faq', '/contact', '/reserver', '/connexion', '/conditions-generales', '/confidentialite', '/test-connexion'] as $url) {
+        foreach (['/', '/notre-eglise', '/evenements', '/predications', '/dons', '/faq', '/contact', '/inscription', '/connexion', '/conditions-generales', '/confidentialite', '/test-connexion'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/mon-espace')->assertRedirect('/connexion');
-        $this->getJson('/api/v1/config')->assertOk()->assertJsonPath('brand', 'OCD Live');
-        $this->getJson('/api/v1/packages?mode=distance')->assertOk()->assertJsonCount(6, 'data');
+        $this->getJson('/api/v1/config')->assertOk()->assertJsonPath('brand', 'Église Baptiste SHALOM');
+        $this->getJson('/api/v1/packages?mode=distance')->assertOk()->assertJsonCount(5, 'data');
     }
 
-    public function test_home_opens_with_logo_intro_then_both_choices(): void
+    public function test_home_presents_the_church(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('id="ocd-intro"', false)
-            ->assertSee('id="ocd-choice"', false)
-            ->assertSee(route('booking.wizard', ['mode' => 'distance']), false)
-            ->assertSee(route('booking.wizard', ['mode' => 'presentiel']), false)
-            ->assertSeeText('15 000');
-
-        // L'intro n'est jouée que sur l'accueil ; les deux choix restent accessibles partout.
-        $this->get('/tarifs')->assertOk()->assertDontSee('id="ocd-intro"', false)->assertSee('id="ocd-choice"', false);
+            ->assertSeeText('Église Baptiste SHALOM')
+            ->assertSeeText('Une maison de paix, une famille en Christ')
+            ->assertSeeText('Horaires des cultes')
+            ->assertSeeText('Prédications')
+            ->assertSeeText('Événements à venir')
+            ->assertSee(route('giving'), false);
     }
 
-    public function test_vendor_space_lists_bookings_and_credits(): void
+    public function test_participant_space_lists_bookings_and_credits(): void
     {
-        $booking = $this->book(['package' => 'pack-4-seances']);
+        $booking = $this->book(['package' => 'carte-4-places']);
         app(BookingService::class)->confirmPayment($booking->payment);
 
         $this->actingAs($booking->user)
             ->get('/mon-espace')
             ->assertOk()
             ->assertSee($booking->reference)
-            ->assertSeeText('Pack 4 séances')
-            ->assertSeeText('3 restantes');
+            ->assertSeeText('Carte 4 places')
+            ->assertSeeText('3 restants');
     }
 
     public function test_click_signals_are_recorded(): void

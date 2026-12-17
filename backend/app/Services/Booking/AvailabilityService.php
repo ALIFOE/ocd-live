@@ -12,8 +12,8 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 /**
- * Calcule les créneaux du studio à partir du gabarit hebdomadaire,
- * des fermetures et des réservations qui occupent déjà le studio.
+ * Calcule les horaires d'événements à partir du gabarit hebdomadaire,
+ * des fermetures et des inscriptions qui occupent déjà la place.
  */
 class AvailabilityService
 {
@@ -32,13 +32,13 @@ class AvailabilityService
         return (int) config('ocdlive.buffer_minutes');
     }
 
-    /** Clé du verrou unique d'un créneau. */
+    /** Clé du verrou unique d'un horaire. */
     public function lockKey(CarbonInterface $startsAt): string
     {
-        return 'studio:'.$startsAt->copy()->utc()->format('Y-m-d\TH:i\Z');
+        return 'evenement:'.$startsAt->copy()->utc()->format('Y-m-d\TH:i\Z');
     }
 
-    /** Accepte « 2026-12-01 14:00 » (heure du studio) ou une date ISO avec fuseau. */
+    /** Accepte « 2026-12-01 14:00 » (heure de Lomé) ou une date ISO avec fuseau. */
     public function parseStart(string $value): CarbonImmutable
     {
         return CarbonImmutable::parse($value, $this->timezone())->utc()->startOfMinute();
@@ -57,7 +57,7 @@ class AvailabilityService
     }
 
     /**
-     * Créneaux d'une journée (heure du studio).
+     * Horaires d'une journée (heure de Lomé).
      *
      * @return list<array{starts_at: CarbonImmutable, ends_at: CarbonImmutable, local_start: string, local_end: string, available: bool, reason: ?string}>
      */
@@ -107,7 +107,7 @@ class AvailabilityService
         return $days;
     }
 
-    /** Lève une exception si ce début de séance n'est pas réservable maintenant. */
+    /** Lève une exception si ce début d'événement n'est pas disponible à l'inscription. */
     public function assertBookable(CarbonImmutable $startsAt, ?int $ignoreBookingId = null): void
     {
         $local = $startsAt->setTimezone($this->timezone());

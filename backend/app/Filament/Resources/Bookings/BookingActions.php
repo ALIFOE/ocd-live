@@ -17,7 +17,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
-/** Actions de la régie sur une réservation (tableau + fiche). */
+/** Actions de l’équipe sur une inscription (tableau + fiche). */
 final class BookingActions
 {
     /** @return list<Action> */
@@ -29,8 +29,8 @@ final class BookingActions
             self::validate(),
             self::refuse(),
             self::reschedule(),
-            self::transition('markReady', 'Marquer prêt', BookingStatus::Ready, 'heroicon-o-check-badge', [BookingStatus::Confirmed]),
-            self::transition('markLive', 'Démarrer le direct', BookingStatus::Live, 'heroicon-o-signal', [BookingStatus::Confirmed, BookingStatus::Ready]),
+            self::transition('markReady', 'Marquer prête', BookingStatus::Ready, 'heroicon-o-check-badge', [BookingStatus::Confirmed]),
+            self::transition('markLive', 'Démarrer l’événement', BookingStatus::Live, 'heroicon-o-signal', [BookingStatus::Confirmed, BookingStatus::Ready]),
             self::transition('markCompleted', 'Terminer', BookingStatus::Completed, 'heroicon-o-flag', [BookingStatus::Live, BookingStatus::Ready, BookingStatus::Confirmed]),
             self::note(),
             self::cancel(),
@@ -58,7 +58,7 @@ final class BookingActions
                 $record->payment?->payer_reference,
                 $record->payment?->payer_phone,
             ))
-            ->action(fn (Booking $record) => self::run($record, fn () => app(BookingService::class)->confirmPayment($record->payment, Auth::user()), 'Paiement confirmé : réservation à valider.'));
+            ->action(fn (Booking $record) => self::run($record, fn () => app(BookingService::class)->confirmPayment($record->payment, Auth::user()), 'Paiement confirmé : inscription à valider.'));
     }
 
     public static function rejectPayment(): Action
@@ -69,22 +69,22 @@ final class BookingActions
             ->color('danger')
             ->visible(fn (Booking $record) => $record->status === BookingStatus::PaymentSubmitted)
             ->schema([
-                Textarea::make('reason')->label('Motif (envoyé au vendeur)')->default('Référence introuvable sur notre relevé')->required(),
+                Textarea::make('reason')->label('Motif (envoyé au participant)')->default('Référence introuvable sur notre relevé')->required(),
             ])
-            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->rejectPayment($record->payment, Auth::user(), $data['reason']), 'Paiement rejeté, créneau libéré.'));
+            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->rejectPayment($record->payment, Auth::user(), $data['reason']), 'Paiement rejeté, place libérée.'));
     }
 
     public static function validate(): Action
     {
         return Action::make('validate')
-            ->label('Valider le live')
+            ->label('Valider l’inscription')
             ->icon('heroicon-o-check-circle')
             ->color('success')
             ->visible(fn (Booking $record) => $record->status === BookingStatus::ToValidate)
             ->requiresConfirmation()
-            ->modalHeading('Valider cette réservation ?')
-            ->modalDescription(fn (Booking $record) => 'Produits présentés : '.$record->products)
-            ->action(fn (Booking $record) => self::run($record, fn () => app(BookingService::class)->validate($record, Auth::user()), 'Live confirmé, le vendeur est prévenu.'));
+            ->modalHeading('Valider cette inscription ?')
+            ->modalDescription(fn (Booking $record) => 'Précisions : '.$record->products)
+            ->action(fn (Booking $record) => self::run($record, fn () => app(BookingService::class)->validate($record, Auth::user()), 'Inscription confirmée, le participant est prévenu.'));
     }
 
     public static function refuse(): Action
@@ -95,9 +95,9 @@ final class BookingActions
             ->color('danger')
             ->visible(fn (Booking $record) => in_array($record->status, [BookingStatus::ToValidate, BookingStatus::Confirmed, BookingStatus::Ready], true))
             ->schema([
-                Textarea::make('reason')->label('Motif (envoyé au vendeur)')->placeholder('Ex. produit non autorisé sur House of Challenge')->required(),
+                Textarea::make('reason')->label('Motif (envoyé au participant)')->placeholder('Ex. informations incomplètes ou place indisponible')->required(),
             ])
-            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->refuse($record, Auth::user(), $data['reason']), 'Réservation refusée, séance recréditée.'));
+            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->refuse($record, Auth::user(), $data['reason']), 'Inscription refusée, crédit recrédité.'));
     }
 
     public static function reschedule(): Action
@@ -110,7 +110,7 @@ final class BookingActions
             ->schema([
                 DatePicker::make('date')->label('Nouveau jour')->native(false)->displayFormat('d/m/Y')->required()->live(),
                 Select::make('starts_at')
-                    ->label('Créneau libre (heure de Lomé)')
+                    ->label('Horaire libre (heure de Lomé)')
                     ->required()
                     ->options(function (Get $get) {
                         if (! $get('date')) {
@@ -126,7 +126,7 @@ final class BookingActions
                         return $options;
                     }),
             ])
-            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->reschedule($record, $data['starts_at']), 'Live déplacé, le vendeur est prévenu.'));
+            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->reschedule($record, $data['starts_at']), 'Événement déplacé, le participant est prévenu.'));
     }
 
     /** @param  list<BookingStatus>  $from */
@@ -160,9 +160,9 @@ final class BookingActions
             ->color('danger')
             ->visible(fn (Booking $record) => $record->status->isCancellable())
             ->schema([
-                Textarea::make('reason')->label('Motif (envoyé au vendeur)')->required(),
+                Textarea::make('reason')->label('Motif (envoyé au participant)')->required(),
             ])
-            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->cancel($record, $data['reason']), 'Réservation annulée, créneau libéré.'));
+            ->action(fn (Booking $record, array $data) => self::run($record, fn () => app(BookingService::class)->cancel($record, $data['reason']), 'Inscription annulée, place libérée.'));
     }
 
     /** Exécute une action métier et traduit les refus en notification lisible. */

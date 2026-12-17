@@ -46,7 +46,7 @@ class WhatsAppChannel
                 ['messaging_product' => 'whatsapp', 'to' => $to] + $payload);
 
         if ($response->failed()) {
-            // Un échec WhatsApp ne doit pas bloquer l'e-mail ni la réservation.
+            // Un échec WhatsApp ne doit pas bloquer l'e-mail ni l'inscription.
             Log::warning('WhatsApp : envoi échoué', ['to' => $to, 'status' => $response->status(), 'body' => $response->json()]);
         }
     }

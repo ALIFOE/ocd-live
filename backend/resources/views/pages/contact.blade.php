@@ -1,16 +1,17 @@
 @extends('layouts.site')
 
 @section('title', 'Contact')
+@section('description', 'Contactez l’Église Baptiste SHALOM à Lomé (Togo) : téléphone, WhatsApp, e-mail, adresse et formulaire pour vos questions ou demandes de prière.')
 
-@php($tel = preg_replace('/\s+/', '', $ocd['contact']['phone']))
+@php($tel = preg_replace('/\s+/', '', $eglise['contact']['telephone']))
 
 @section('content')
-    @include('partials.page-header', ['title' => 'Contact'])
+    @include('partials.page-header', ['title' => 'Contact', 'crumb' => 'Nous joindre'])
 
     <div class="space">
         <div class="container">
             <div class="map-v1">
-                <iframe src="https://maps.google.com/maps?q={{ rawurlencode($ocd['contact']['address']) }}&z=13&output=embed" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Plan d’accès au studio"></iframe>
+                <iframe src="https://maps.google.com/maps?q={{ rawurlencode($eglise['contact']['adresse_complete']) }}&z=14&output=embed" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Plan d’accès à l’église"></iframe>
             </div>
         </div>
     </div>
@@ -20,14 +21,14 @@
             <div class="row gx-50 flex-row-reverse">
                 <div class="col-lg-5 col-xl-4 text-center text-lg-start mb-3 mb-lg-0">
                     <p class="sec-subtitle3">Une question ?</p>
-                    <h2 class="mb-4 sec-title">Parlons de votre live</h2>
+                    <h2 class="mb-4 sec-title">Parlons-en</h2>
                     <div class="row">
                         <div class="col-lg-12 col-md-6">
                             <div class="media-style3">
                                 <div class="media-icon"><i class="fab fa-whatsapp"></i></div>
                                 <div class="media-body">
                                     <h4 class="media-title h5">WhatsApp</h4>
-                                    <p class="media-text"><a href="https://wa.me/{{ $ocd['contact']['whatsapp'] }}" class="text-inherit" target="_blank" rel="noopener" data-event="cta_whatsapp">Écrire maintenant</a></p>
+                                    <p class="media-text"><a href="https://wa.me/{{ $eglise['contact']['whatsapp'] }}" class="text-inherit" target="_blank" rel="noopener" data-event="cta_whatsapp">Écrire maintenant</a></p>
                                 </div>
                             </div>
                         </div>
@@ -36,7 +37,7 @@
                                 <div class="media-icon"><img src="{{ asset('assets/img/icon/call-1-1.svg') }}" alt=""></div>
                                 <div class="media-body">
                                     <h4 class="media-title h5">Téléphone</h4>
-                                    <p class="media-text"><a href="tel:{{ $tel }}" class="text-inherit" data-event="cta_call">{{ $ocd['contact']['phone'] }}</a></p>
+                                    <p class="media-text"><a href="tel:{{ $tel }}" class="text-inherit" data-event="cta_call">{{ $eglise['contact']['telephone'] }}</a></p>
                                 </div>
                             </div>
                         </div>
@@ -45,7 +46,7 @@
                                 <div class="media-icon"><img src="{{ asset('assets/img/icon/message-1-1.svg') }}" alt=""></div>
                                 <div class="media-body">
                                     <h4 class="media-title h5">E-mail</h4>
-                                    <p class="media-text"><a href="mailto:{{ $ocd['contact']['email'] }}" class="text-inherit">{{ $ocd['contact']['email'] }}</a></p>
+                                    <p class="media-text"><a href="mailto:{{ $eglise['contact']['email'] }}" class="text-inherit">{{ $eglise['contact']['email'] }}</a></p>
                                 </div>
                             </div>
                         </div>
@@ -53,8 +54,17 @@
                             <div class="media-style3">
                                 <div class="media-icon"><img src="{{ asset('assets/img/icon/map-1-1.svg') }}" alt=""></div>
                                 <div class="media-body">
-                                    <h4 class="media-title h5">Studio</h4>
-                                    <p class="media-text">{{ $ocd['contact']['address'] }}</p>
+                                    <h4 class="media-title h5">Adresse</h4>
+                                    <p class="media-text">{{ $eglise['contact']['adresse_complete'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-6">
+                            <div class="media-style3">
+                                <div class="media-icon"><i class="fas fa-clock"></i></div>
+                                <div class="media-body">
+                                    <h4 class="media-title h5">Secrétariat</h4>
+                                    <p class="media-text">{{ $eglise['contact']['horaires_secretariat'] }}</p>
                                 </div>
                             </div>
                         </div>
@@ -82,10 +92,10 @@
                                 @error('email')<div class="ocd-field-error text-start">{{ $message }}</div>@enderror
                             </div>
                             <div class="col-md-6 form-group">
-                                <input type="text" name="subject" id="subject" placeholder="Sujet" value="{{ old('subject') }}">
+                                <input type="text" name="subject" id="subject" placeholder="Sujet (prière, visite, baptême…)" value="{{ old('subject') }}">
                             </div>
                             <div class="col-12 form-group">
-                                <textarea name="message" id="message" placeholder="Message *" required class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
+                                <textarea name="message" id="message" placeholder="Votre message *" required class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
                                 @error('message')<div class="ocd-field-error text-start">{{ $message }}</div>@enderror
                             </div>
                             <div class="col-12">

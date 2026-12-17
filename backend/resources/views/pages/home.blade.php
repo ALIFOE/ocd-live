@@ -1,39 +1,23 @@
 @extends('layouts.site')
 
-@section('description', 'OCD Live : réservez un live de 1 h 30 au studio de Lomé ou à distance et vendez en direct sur House of Challenge. Paiement T-Money et Flooz.')
-
-@push('intro')
-    @include('partials.intro')
-@endpush
-
-@php
-    $modes = [
-        'distance' => ['label' => 'À distance', 'icon' => 'fas fa-mobile-alt'],
-        'presentiel' => ['label' => 'En présentiel', 'icon' => 'fas fa-video'],
-    ];
-    $beforeLaunch = $now->lt($opensOn);
-@endphp
+@section('description', 'Église Baptiste SHALOM — Convention Baptiste du Togo, Association AGAPE. Horaires des cultes, prédications, événements et dons à Lomé, Togo.')
 
 @section('content')
 
-    {{-- Hero (hero-layout3) --}}
-    <section class="vs-hero-wrapper hero-layout3" data-bg-src="{{ asset('assets/img/hero/hero-3-1.jpg') }}" data-overlay="title" data-opacity="8">
+    {{-- Hero --}}
+    <section class="vs-hero-wrapper hero-layout3" data-bg-src="{{ asset('assets/img/hero/hero-3-1.jpg') }}" data-overlay="title" data-opacity="7">
         <div class="container">
             <div class="row gx-80">
-                <div class="col-lg-auto d-none d-lg-block">
-                    <div class="hero-img"><img src="{{ asset('assets/img/hero/hero-i-3-1.svg') }}" alt=""></div>
-                </div>
                 <div class="col-lg">
                     <div class="hero-content">
-                        <p class="hero-subtitle h1">Télé-achat en direct</p>
-                        <h1 class="hero-title">Vendez en direct à toute l’Afrique</h1>
-                        <p class="hero-text">1 h 30 de live · dès 15 000 FCFA</p>
+                        <p class="hero-subtitle h1">{{ $eglise['nom'] }}</p>
+                        <h1 class="hero-title">{{ $eglise['signature'] }}</h1>
+                        <p class="hero-text">{{ $eglise['convention'] }} · {{ $eglise['association'] }}</p>
                         <div class="hero-shape"><img src="{{ asset('assets/img/hero/hero-shape-3-1.svg') }}" alt=""></div>
                         <div class="hero-btn-group">
-                            @foreach ($modes as $mode => $info)
-                                <a href="{{ route('booking.wizard', ['mode' => $mode]) }}" class="vs-btn style4"><i class="{{ $info['icon'] }}"></i>{{ $info['label'] }}</a>
-                            @endforeach
-                            <a href="{{ route('pricing') }}" class="vs-btn style4"><i class="fas fa-tags"></i>Tarifs</a>
+                            <a href="{{ route('concept') }}" class="vs-btn style2"><i class="fas fa-church"></i>Découvrir notre église</a>
+                            <a href="#horaires" class="vs-btn style4"><i class="fas fa-calendar-alt"></i>Horaires des cultes</a>
+                            <a href="{{ route('giving') }}" class="vs-btn style4"><i class="fas fa-hand-holding-heart"></i>Faire un don</a>
                         </div>
                     </div>
                 </div>
@@ -41,201 +25,204 @@
         </div>
     </section>
 
-    {{-- Les deux façons de passer en direct (podcast-style5) --}}
-    <section class="space-top space-extra-bottom">
+    {{-- Verset du mois --}}
+    <div class="sh-verse-bar">
         <div class="container">
-            <div class="title-area text-center text-xxl-start">
-                <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Deux façons de passer en direct</span>
-                <h2 class="sec-title">À distance ou en présentiel ?</h2>
-            </div>
-            <div class="row">
-                @php
-                    $ways = [
-                        [
-                            'mode' => 'distance', 'title' => 'Live à distance', 'image' => 'assets/img/podcast/podcast-5-2.jpg', 'tags' => ['Partout', '1 h 30'],
-                            'points' => [['Étape 1', 'Votre téléphone suffit', 'fas fa-mobile-alt'], ['Étape 2', 'Test de connexion la veille', 'fas fa-wifi'], ['Le jour J', 'Une animatrice porte votre live', 'fas fa-microphone']],
-                            'button' => 'Réserver',
-                        ],
-                        [
-                            'mode' => 'presentiel', 'title' => 'Live au studio', 'image' => 'assets/img/podcast/podcast-5-4.jpg', 'tags' => ['Lomé', '1 h 30'],
-                            'points' => [['Étape 1', 'Venez avec vos produits', 'fas fa-box-open'], ['Étape 2', 'Caméras, lumière et régie prêtes', 'fas fa-video'], ['Le jour J', 'Votre prix et votre numéro à l’écran', 'fas fa-tv']],
-                            'button' => 'Réserver',
-                        ],
-                    ];
-                @endphp
-                @foreach ($ways as $way)
-                    <div class="col-xl-6">
-                        <div class="podcast-style5">
-                            <div class="podcast-img">
-                                <a href="{{ route('booking.wizard', ['mode' => $way['mode']]) }}"><img src="{{ asset($way['image']) }}" alt="{{ $way['title'] }}" loading="lazy"></a>
-                                <div class="podcast-category">
-                                    @foreach ($way['tags'] as $tag)
-                                        <a href="{{ route('booking.wizard', ['mode' => $way['mode']]) }}">{{ $tag }}</a>
-                                    @endforeach
-                                </div>
-                            </div>
-                            <div class="podcast-content">
-                                <h3 class="podcast-title h2"><a class="text-inherit" href="{{ route('booking.wizard', ['mode' => $way['mode']]) }}">{{ $way['title'] }}</a></h3>
-                                @foreach ($way['points'] as $point)
-                                    <div class="media-style1">
-                                        <span class="play-btn"><i class="{{ $point[2] }}"></i></span>
-                                        <div class="media-body">
-                                            <div class="media-meta"><a href="{{ route('booking.wizard', ['mode' => $way['mode']]) }}">{{ $point[0] }}</a></div>
-                                            <h3 class="media-title h5">{{ $point[1] }}</h3>
-                                        </div>
-                                    </div>
-                                @endforeach
-                                <a href="{{ route('booking.wizard', ['mode' => $way['mode']]) }}" class="podcast-btn vs-btn"><span class="btn-text">{{ $way['button'] }}</span></a>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- Lancement (section CTA du thème + compte à rebours) --}}
-    <section class="space ocd-launch" data-bg-src="{{ asset('assets/img/bg/cta-bg-3-1.jpg') }}">
-        <div class="container text-center text-md-start">
-            <div class="row gx-100 align-items-center justify-content-center justify-content-md-start">
-                <div class="col-4 col-md-4 col-lg-auto col-xl-4 text-center mb-3 pb-3 pb-md-0 mb-md-0">
-                    <img src="{{ asset('assets/img/icon/microphone-big.svg') }}" alt="">
-                </div>
-                <div class="col-md-8 col-lg">
-                    @if ($beforeLaunch)
-                        <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone-white.svg') }}" alt="">Premiers lives le {{ $opensOn->translatedFormat('j F Y') }}</span>
-                        <h2 class="sec-title3 text-white pb-2 mb-4">Les premiers créneaux partent vite</h2>
-                        <div class="countdown-style1">
-                            <div class="countdown-area offer-counter" data-offer-date="{{ $opensOn->toIso8601String() }}">
-                                <div class="countdown-item"><p class="countdown-number day">{{ (int) $now->diffInDays($opensOn) }}</p><span class="countdown-label">Jours</span></div>
-                                <div class="countdown-item"><p class="countdown-number hour">00</p><span class="countdown-label">Heures</span></div>
-                                <div class="countdown-item"><p class="countdown-number minute">00</p><span class="countdown-label">Min</span></div>
-                                <div class="countdown-item"><p class="countdown-number seconds">00</p><span class="countdown-label">Sec</span></div>
-                            </div>
-                        </div>
-                    @else
-                        <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone-white.svg') }}" alt="">Calendrier en temps réel</span>
-                        <h2 class="sec-title3 text-white pb-2 mb-xl-4 pb-xl-4">Trouvez votre créneau en quelques secondes</h2>
-                    @endif
-                    <a href="{{ route('booking.wizard') }}" class="vs-btn style2" data-ocd-choice>Voir le calendrier</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- 4 étapes (podcast-style7) --}}
-    <section class="space-top space-extra-bottom">
-        <div class="container">
-            <div class="title-area text-center">
-                <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt=""> Comment ça marche <img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt=""></span>
-                <h2 class="sec-title">Réservé en 4 étapes</h2>
-            </div>
-            @php
-                $steps = [
-                    ['icon' => 'fas fa-hand-pointer', 'title' => 'Choisissez : à distance ou en présentiel', 'time' => '10 s', 'cta' => 'Choisir', 'url' => route('booking.wizard'), 'choice' => true],
-                    ['icon' => 'fas fa-calendar-alt', 'title' => 'Prenez un jour et une heure libres', 'time' => '1 min', 'cta' => 'Calendrier', 'url' => route('booking.wizard'), 'choice' => true],
-                    ['icon' => 'fas fa-tags', 'title' => 'Sélectionnez votre formule', 'time' => '30 s', 'cta' => 'Tarifs', 'url' => route('pricing'), 'choice' => false],
-                    ['icon' => 'fas fa-mobile-alt', 'title' => 'Payez par T-Money ou Flooz : c’est réservé', 'time' => '2 min', 'cta' => 'Réserver', 'url' => route('booking.wizard'), 'choice' => true],
-                ];
-            @endphp
-            <div class="row justify-content-center">
-                @foreach ($steps as $i => $step)
-                    <div class="podcast-style7 col-md-6 col-lg-12">
-                        <div class="podcast-inner">
-                            <div class="podcast-img"><img src="{{ asset('assets/img/podcast/podcast-7-'.($i + 1).'.jpg') }}" alt="" loading="lazy"></div>
-                            <div class="podcast-content">
-                                <a href="{{ $step['url'] }}" class="podcast-icon play-btn" @if ($step['choice']) data-ocd-choice @endif><i class="{{ $step['icon'] }}"></i></a>
-                                <h3 class="podcast-title"><a class="text-inherit" href="{{ $step['url'] }}" @if ($step['choice']) data-ocd-choice @endif>{{ $step['title'] }}</a></h3>
-                                <span class="podcast-author">Étape {{ $i + 1 }}</span>
-                                <span class="podcast-episode">{{ $step['time'] }}</span>
-                                <a href="{{ $step['url'] }}" class="vs-btn" @if ($step['choice']) data-ocd-choice @endif>{{ $step['cta'] }}</a>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- Formules (price-plan du thème, un onglet par mode) --}}
-    <section class="space-top space-extra-bottom" data-bg-src="{{ asset('assets/img/bg/price-bg-1-1.jpg') }}" id="formules">
-        <div class="container">
-            <div class="title-area text-center">
-                <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Nos formules<img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt=""></span>
-                <h2 class="sec-title">Choisissez votre rythme</h2>
-            </div>
-            <div class="nav nav-tabs tabnav-style1" role="tablist">
-                @foreach ($modes as $mode => $info)
-                    <button class="nav-link {{ $loop->first ? 'active' : '' }}" id="tab-{{ $mode }}" data-bs-toggle="tab" data-bs-target="#pane-{{ $mode }}" type="button" role="tab" aria-controls="pane-{{ $mode }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}">{{ $info['label'] }}</button>
-                @endforeach
-            </div>
-            <div class="tab-content">
-                @foreach ($modes as $mode => $info)
-                    <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="pane-{{ $mode }}" role="tabpanel" aria-labelledby="tab-{{ $mode }}">
-                        <div class="row justify-content-center">
-                            @foreach ($packagesByMode[$mode] as $package)
-                                <div class="col-md-6 col-lg-4">
-                                    @include('partials.package-card', ['package' => $package, 'mode' => $mode, 'index' => $loop->index])
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-            <div class="text-center">
-                <a href="{{ route('pricing') }}" class="vs-btn style5">Toutes les formules</a>
-            </div>
-        </div>
-    </section>
-
-    {{-- Bandeau défilant du thème --}}
-    <div class="hightlight-style1">
-        <div class="hightlight-inner">
-            <div class="hightlight-row">
-                @foreach (['Présentez', 'Vendez', 'En direct', 'Présentez', 'Vendez', 'En direct', 'Présentez', 'Vendez'] as $word)
-                    <div class="hightlight-text">{{ $word }}<img src="{{ asset('assets/img/icon/icon.svg') }}" alt=""></div>
-                @endforeach
-            </div>
+            <p class="mb-0"><i class="fas fa-quote-left me-3"></i>« {{ $eglise['verset']['texte'] }} » <span class="sh-verse-ref">— {{ $eglise['verset']['reference'] }}</span></p>
         </div>
     </div>
 
-    {{-- Pourquoi OCD Live (img-box3 + list-style2) --}}
-    <section class="space">
+    {{-- Bienvenue + mot du pasteur --}}
+    <section class="space-top space-extra-bottom">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-auto col-lg-5 col-xl-6 pb-3 pb-lg-0 mb-4 mb-lg-0">
-                    <div class="img-box3">
-                        @foreach (range(1, 6) as $n)
-                            <div class="img-{{ $n }}"><img src="{{ asset('assets/img/about/ab-3-'.$n.'.png') }}" alt=""></div>
-                        @endforeach
+            <div class="row justify-content-between align-items-center gx-60">
+                <div class="col-lg-6 mb-30 mb-lg-0">
+                    <div class="img-box2">
+                        <div class="img-2"><img src="{{ asset('assets/img/podcast/ab-2-shape-1.png') }}" alt=""></div>
+                        <div class="img-1"><img src="{{ asset('assets/img/about/ab-2-1.jpg') }}" alt="Assemblée de l’Église Baptiste SHALOM" loading="lazy"></div>
                     </div>
                 </div>
-                <div class="col-lg-7 col-xl-6">
-                    <div class="title-area">
-                        <span class="sec-subtitle2"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Le marketing avant la vente</span>
-                        <h2 class="sec-title">Les clients vous appellent en direct</h2>
+                <div class="col-lg-6">
+                    <div class="about-wrap1">
+                        <div class="title-area">
+                            <span class="sec-subtitle2"><i class="fas fa-dove me-2"></i>Bienvenue chez vous</span>
+                            <h2 class="sec-title">Une Église qui vous accueille tels que vous êtes</h2>
+                            <p class="sec-text">{{ $eglise['presentation'] }}</p>
+                        </div>
+                        <div class="sh-pastor">
+                            <i class="fas fa-user-tie"></i>
+                            <div>
+                                <strong>Le mot du pasteur</strong>
+                                <p class="mb-0">« {{ $eglise['pasteur']['mot'] }} »</p>
+                                <span>{{ $eglise['pasteur']['nom'] }}, {{ $eglise['pasteur']['titre'] }}</span>
+                            </div>
+                        </div>
+                        <div class="row gx-3 align-items-center gy-3">
+                            <div class="col-auto">
+                                <a href="{{ route('concept') }}" class="vs-btn style5">Notre histoire &amp; nos valeurs</a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="list-style2">
-                        <ul class="list-unstyled">
-                            <li>Votre produit et votre prix à l’écran</li>
-                            <li>Votre numéro et votre adresse affichés</li>
-                            <li>100 % de vos ventes pour vous</li>
-                        </ul>
-                    </div>
-                    <a href="{{ route('concept') }}" class="vs-btn style5">Découvrir le concept</a>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Questions fréquentes (accordion-style1) --}}
+    {{-- Horaires des cultes --}}
+    <section class="space" id="horaires" data-bg-src="{{ asset('assets/img/bg/price-bg-1-1.jpg') }}">
+        <div class="container">
+            <div class="title-area text-center">
+                <span class="sec-subtitle2"><i class="fas fa-clock me-2"></i>Horaires des cultes<i class="fas fa-clock ms-2"></i></span>
+                <h2 class="sec-title">Venez à la rencontre de Dieu avec nous</h2>
+                <p class="sec-text mx-auto" style="max-width:680px">Nos portes sont ouvertes à tous : membres, visiteurs, familles, jeunes et enfants.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                @foreach ($eglise['cultes'] as $culte)
+                    <div class="col-md-6 col-xl-3">
+                        <div class="sh-horaire {{ !empty($culte['principal']) ? 'is-main' : '' }}">
+                            <span class="sh-horaire-icon"><i class="{{ $culte['icon'] }}"></i></span>
+                            <p class="sh-horaire-day">{{ $culte['jour'] }}</p>
+                            <h3 class="sh-horaire-time">{{ $culte['heure'] }}</h3>
+                            <h4 class="sh-horaire-title">{{ $culte['titre'] }}</h4>
+                            <p class="mb-0">{{ $culte['description'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('contact') }}" class="vs-btn style5"><i class="fas fa-map-marker-alt"></i>Comment venir ?</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Ministères --}}
+    <section class="space-top space-extra-bottom">
+        <div class="container">
+            <div class="title-area text-center">
+                <span class="sec-subtitle2"><i class="fas fa-users me-2"></i>Nos ministères</span>
+                <h2 class="sec-title">Chacun a sa place, chacun a un service</h2>
+            </div>
+            <div class="row g-4">
+                @foreach ($eglise['ministeres'] as $min)
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sh-ministere">
+                            <span class="sh-ministere-icon"><i class="{{ $min['icon'] }}"></i></span>
+                            <h3 class="h4">{{ $min['nom'] }}</h3>
+                            <p class="mb-2">{{ $min['texte'] }}</p>
+                            <span class="sh-meta"><i class="fas fa-user me-1"></i>{{ $min['responsable'] }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Prédications récentes --}}
+    <section class="space" id="predications">
+        <div class="container">
+            <div class="row align-items-end mb-30">
+                <div class="col-lg-8">
+                    <div class="title-area mb-0">
+                        <span class="sec-subtitle2"><i class="fas fa-bible me-2"></i>La Parole enseignée</span>
+                        <h2 class="sec-title">Dernières prédications</h2>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ route('sermons') }}" class="vs-btn style5">Toutes les prédications</a>
+                </div>
+            </div>
+            <div class="row g-4">
+                @foreach ($sermons as $sermon)
+                    @php($lien = $sermon['lien'] && $sermon['lien'] !== '#' ? $sermon['lien'] : route('sermons'))
+                    <div class="col-md-6 col-lg-4">
+                        <div class="podcast-style5 sh-sermon">
+                            <div class="podcast-img">
+                                <a href="{{ $lien }}"><img src="{{ asset($sermon['image']) }}" alt="{{ $sermon['titre'] }}" loading="lazy"></a>
+                                <div class="podcast-category"><a href="{{ route('sermons') }}">{{ $sermon['serie'] }}</a></div>
+                            </div>
+                            <div class="podcast-content">
+                                <div class="podcast-meta mb-2">
+                                    <a href="{{ route('sermons') }}"><i class="fas fa-calendar-alt me-1"></i>{{ \Carbon\CarbonImmutable::parse($sermon['date'])->translatedFormat('j F Y') }}</a>
+                                    <a href="{{ route('sermons') }}"><i class="fas fa-clock me-1"></i>{{ $sermon['duree'] }}</a>
+                                </div>
+                                <h3 class="podcast-title h4"><a class="text-inherit" href="{{ $lien }}">{{ $sermon['titre'] }}</a></h3>
+                                <p>{{ $sermon['resume'] }}</p>
+                                <span class="sh-meta"><i class="fas fa-microphone me-1"></i>{{ $sermon['predicateur'] }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Événements à venir --}}
+    <section class="space" data-bg-src="{{ asset('assets/img/bg/cta-bg-3-1.jpg') }}">
+        <div class="container">
+            <div class="title-area text-center">
+                <span class="sec-subtitle2"><i class="fas fa-calendar-check me-2"></i>Agenda</span>
+                <h2 class="sec-title">Événements à venir</h2>
+            </div>
+            <div class="row g-4">
+                @foreach ($evenements as $event)
+                    @php($d = \Carbon\CarbonImmutable::parse($event['date']))
+                    <div class="col-lg-4">
+                        <div class="sh-event">
+                            <div class="sh-event-date">
+                                <span class="day">{{ $d->format('d') }}</span>
+                                <span class="month">{{ $d->translatedFormat('M') }}</span>
+                            </div>
+                            <div class="sh-event-body">
+                                <h3 class="h4"><a class="text-inherit" href="{{ route('booking.wizard') }}">{{ $event['titre'] }}</a></h3>
+                                <p class="mb-2">{{ $event['resume'] }}</p>
+                                <ul class="list-unstyled sh-meta mb-0">
+                                    <li><i class="fas fa-clock me-1"></i>{{ $event['heure'] }}</li>
+                                    <li><i class="fas fa-map-marker-alt me-1"></i>{{ $event['lieu'] }}</li>
+                                    <li><i class="fas fa-ticket-alt me-1"></i>{{ $event['entree'] }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('pricing') }}" class="vs-btn style5">Tous les événements</a>
+                <a href="{{ route('booking.wizard') }}" class="vs-btn style2 ms-2">S’inscrire</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Dons --}}
+    <section class="space">
+        <div class="container">
+            <div class="row align-items-center gx-60">
+                <div class="col-lg-6 mb-30 mb-lg-0">
+                    <div class="title-area mb-0">
+                        <span class="sec-subtitle2"><i class="fas fa-hand-holding-heart me-2"></i>Soutenir l’œuvre de Dieu</span>
+                        <h2 class="sec-title">Donner, c’est semer dans les vies</h2>
+                        <p class="sec-text">{{ $eglise['dons']['intro'] }}</p>
+                        <blockquote class="sh-quote">« {{ $eglise['dons']['verset']['texte'] }} »<cite>{{ $eglise['dons']['verset']['reference'] }}</cite></blockquote>
+                        <a href="{{ route('giving') }}" class="vs-btn style2"><i class="fas fa-hand-holding-heart"></i>Faire un don</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="img-box2">
+                        <div class="img-2"><img src="{{ asset('assets/img/podcast/pod-shape-1-1.png') }}" alt=""></div>
+                        <div class="img-1"><img src="{{ asset('assets/img/about/ab-1-1.jpg') }}" alt="Communauté de l’Église Baptiste SHALOM" loading="lazy"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- FAQ --}}
     <section class="space-bottom">
         <div class="container">
             <div class="row gx-60 align-items-center">
                 <div class="col-lg-5 mb-4 mb-lg-0">
                     <div class="title-area">
-                        <span class="sec-subtitle"><img class="icon" src="{{ asset('assets/img/icon/microphone.svg') }}" alt="">Questions fréquentes</span>
-                        <h2 class="sec-title">Tout savoir avant votre premier live</h2>
+                        <span class="sec-subtitle"><i class="fas fa-question-circle me-2"></i>Questions fréquentes</span>
+                        <h2 class="sec-title">Vous venez pour la première fois ?</h2>
                     </div>
                     <a href="{{ route('faq') }}" class="vs-btn style5">Toutes les questions</a>
                 </div>

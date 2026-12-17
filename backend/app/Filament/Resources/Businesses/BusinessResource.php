@@ -24,15 +24,15 @@ class BusinessResource extends Resource
 {
     protected static ?string $model = Business::class;
 
-    protected static ?string $modelLabel = 'vendeur';
+    protected static ?string $modelLabel = 'église locale / groupe';
 
-    protected static ?string $pluralModelLabel = 'vendeurs';
+    protected static ?string $pluralModelLabel = 'églises locales & groupes';
 
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Clients';
+    protected static string|UnitEnum|null $navigationGroup = 'Participants';
 
     public static function getEloquentQuery(): Builder
     {
@@ -42,13 +42,13 @@ class BusinessResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
-            TextInput::make('name')->label('Nom du business')->required(),
-            TextInput::make('activity')->label('Activité')->required(),
+            TextInput::make('name')->label('Nom de l’église locale / du groupe')->required(),
+            TextInput::make('activity')->label('Ministère / fonction')->required(),
             Textarea::make('description')->label('Description')->columnSpanFull(),
-            TextInput::make('address')->label('Adresse'),
+            TextInput::make('address')->label('Ville / adresse'),
             TextInput::make('city')->label('Ville'),
             Select::make('country')->label('Pays')->options(config('ocdlive.countries'))->required(),
-            TextInput::make('public_phone')->label('Téléphone affiché')->required(),
+            TextInput::make('public_phone')->label('Téléphone')->required(),
             TextInput::make('whatsapp')->label('WhatsApp'),
             KeyValue::make('socials')->label('Réseaux sociaux')->keyLabel('Réseau')->valueLabel('Lien')->columnSpanFull(),
         ]);
@@ -59,11 +59,11 @@ class BusinessResource extends Resource
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('name')->label('Business')->description(fn (Business $r) => $r->activity)->searchable(),
+                TextColumn::make('name')->label('Église locale / groupe')->description(fn (Business $r) => $r->activity)->searchable(),
                 TextColumn::make('user.name')->label('Contact')->description(fn (Business $r) => $r->user->email)->searchable(),
                 TextColumn::make('public_phone')->label('Téléphone')->searchable(),
                 TextColumn::make('country')->label('Pays')->formatStateUsing(fn ($state) => config('ocdlive.countries.'.$state, $state)),
-                TextColumn::make('bookings_count')->label('Réservations')->sortable(),
+                TextColumn::make('bookings_count')->label('Inscriptions')->sortable(),
                 TextColumn::make('created_at')->label('Inscrit le')->date('d/m/Y')->sortable(),
             ])
             ->filters([

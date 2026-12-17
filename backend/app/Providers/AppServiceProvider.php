@@ -35,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         View::share('ocd', config('ocdlive'));
+        View::share('eglise', config('eglise'));
     }
 
     private function configureRateLimiting(): void

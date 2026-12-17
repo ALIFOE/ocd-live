@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Le moteur central : un créneau ne peut appartenir qu'à un seul vendeur,
+ * Le moteur central : une place ne peut appartenir qu'à un seul participant,
  * même si deux personnes cliquent au même instant.
  *
  * Trois verrous : verrou court (cache/Redis) → index unique `slot_lock`
@@ -36,7 +36,7 @@ class BookingService
     ) {}
 
     /**
-     * Bloque un créneau pour un vendeur.
+     * Bloque une place pour un participant.
      *
      * @param  array{mode: string, starts_at: string, package?: ?string, credit_id?: ?int, country: string,
      *     products: string, notes?: ?string, contact: array, business: array}  $data
@@ -49,7 +49,7 @@ class BookingService
         [$package, $credit] = $this->resolveOffer($data, $actor);
 
         if (! $package->supportsMode($data['mode'])) {
-            throw ValidationException::withMessages(['package' => 'Cette formule n’est pas proposée pour ce mode de live.']);
+            throw ValidationException::withMessages(['package' => 'Cette formule n’est pas proposée pour ce mode de participation.']);
         }
 
         $user = $this->resolveUser($data['contact'], $actor);
@@ -140,10 +140,10 @@ class BookingService
             $payment = $booking->payment;
 
             if (! $payment || ! in_array($booking->status, [BookingStatus::PendingPayment, BookingStatus::Expired], true)) {
-                throw ValidationException::withMessages(['payer_reference' => 'Cette réservation n’attend pas de paiement.']);
+                throw ValidationException::withMessages(['payer_reference' => 'Cette inscription n’attend pas de paiement.']);
             }
 
-            // Paiement déclaré après l'expiration : on tente de récupérer le créneau.
+            // Paiement déclaré après l'expiration : on tente de récupérer la place.
             if ($booking->status === BookingStatus::Expired || $booking->slot_lock === null) {
                 $this->reacquireSlot($booking);
             }
@@ -211,7 +211,7 @@ class BookingService
                 try {
                     $this->reacquireSlot($booking);
                 } catch (SlotUnavailableException) {
-                    // Le créneau a été repris : la séance reste créditée, à replanifier.
+                    // La place a été reprise : le crédit d’inscription reste disponible, à réutiliser.
                     $booking->update(['status' => BookingStatus::Expired, 'hold_expires_at' => null]);
 
                     return [$booking, 'slot_lost'];
@@ -245,7 +245,7 @@ class BookingService
         return $booking;
     }
 
-    /** L'équipe ne retrouve pas le paiement : créneau libéré. */
+    /** L'équipe ne retrouve pas le paiement : place libérée. */
     public function rejectPayment(Payment $payment, User $admin, string $reason): void
     {
         $booking = DB::transaction(function () use ($payment, $admin, $reason) {
@@ -272,7 +272,7 @@ class BookingService
         }
     }
 
-    /** Validation éditoriale (produits autorisés ?) → réservation ferme. */
+    /** Validation par l'équipe (précisions vérifiées) → inscription confirmée. */
     public function validate(Booking $booking, User $admin): Booking
     {
         $this->expectStatus($booking, [BookingStatus::ToValidate]);
@@ -313,7 +313,7 @@ class BookingService
     public function cancel(Booking $booking, ?string $reason = null, bool $notify = true): Booking
     {
         if (! $booking->status->isCancellable()) {
-            throw ValidationException::withMessages(['status' => 'Cette réservation ne peut plus être annulée.']);
+            throw ValidationException::withMessages(['status' => 'Cette inscription ne peut plus être annulée.']);
         }
 
         $booking->loadMissing('payment');
@@ -343,7 +343,7 @@ class BookingService
     public function reschedule(Booking $booking, string $newStart): Booking
     {
         if (! $booking->status->holdsSlot() || in_array($booking->status, [BookingStatus::Live, BookingStatus::Completed], true)) {
-            throw ValidationException::withMessages(['starts_at' => 'Cette réservation ne peut plus être déplacée.']);
+            throw ValidationException::withMessages(['starts_at' => 'Cette inscription ne peut plus être déplacée.']);
         }
 
         $startsAt = $this->availability->parseStart($newStart);
@@ -390,7 +390,7 @@ class BookingService
         return $booking;
     }
 
-    /** Libère les créneaux dont le délai de paiement est dépassé (tâche planifiée). */
+    /** Libère les places dont le délai de paiement est dépassé (tâche planifiée). */
     public function expireStaleHolds(): int
     {
         $count = 0;
@@ -421,7 +421,7 @@ class BookingService
     {
         if (! empty($data['credit_id'])) {
             if (! $actor) {
-                throw ValidationException::withMessages(['credit_id' => 'Connectez-vous pour utiliser vos séances prépayées.']);
+                throw ValidationException::withMessages(['credit_id' => 'Connectez-vous pour utiliser vos crédits d’inscription.']);
             }
             $credit = Credit::query()->with('package')->usable()->where('user_id', $actor->id)->find($data['credit_id']);
             if (! $credit) {
@@ -454,8 +454,8 @@ class BookingService
         $user = User::query()->where('email', $email)->first();
 
         if ($user?->isStaff()) {
-            // On ne rattache pas une réservation publique à un compte de l'équipe sans connexion.
-            throw ValidationException::withMessages(['contact.email' => 'Connectez-vous pour réserver avec cette adresse.']);
+            // On ne rattache pas une inscription publique à un compte de l'équipe sans connexion.
+            throw ValidationException::withMessages(['contact.email' => 'Connectez-vous pour vous inscrire avec cette adresse.']);
         }
 
         if (! $user) {
@@ -496,7 +496,7 @@ class BookingService
         return $user->businesses()->create($attributes);
     }
 
-    /** Si le blocage de ce créneau a expiré, on le libère avant d'insérer. */
+    /** Si le blocage de cette place a expiré, on la libère avant d'insérer. */
     private function releaseStaleHold(string $lockKey): void
     {
         Booking::query()
@@ -531,7 +531,7 @@ class BookingService
     {
         if (! in_array($booking->status, $allowed, true)) {
             throw ValidationException::withMessages([
-                'status' => 'Action impossible : la réservation est « '.$booking->status->getLabel().' ».',
+                'status' => 'Action impossible : l’inscription est « '.$booking->status->getLabel().' ».',
             ]);
         }
     }

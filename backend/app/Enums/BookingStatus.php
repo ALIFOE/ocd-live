@@ -6,7 +6,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
 /**
- * Machine à états d'une réservation (section 7 du cadrage).
+ * Machine à états d'une inscription à un événement (section 7 du cadrage).
  *
  * pending_payment ─► payment_submitted ─► to_validate ─► confirmed ─► ready ─► live ─► completed
  *        │                   │                  │             │
@@ -32,13 +32,13 @@ enum BookingStatus: string implements HasColor, HasLabel
             self::PendingPayment => 'En attente de paiement',
             self::PaymentSubmitted => 'Paiement à vérifier',
             self::ToValidate => 'À valider',
-            self::Confirmed => 'Confirmé',
-            self::Ready => 'Prêt',
-            self::Live => 'En direct',
+            self::Confirmed => 'Confirmée',
+            self::Ready => 'Prête',
+            self::Live => 'En cours',
             self::Completed => 'Terminé',
-            self::Cancelled => 'Annulé',
+            self::Cancelled => 'Annulée',
             self::Expired => 'Expiré',
-            self::Refused => 'Refusé',
+            self::Refused => 'Refusée',
         };
     }
 
@@ -59,7 +59,7 @@ enum BookingStatus: string implements HasColor, HasLabel
         return 'status-'.str_replace('_', '-', $this->value);
     }
 
-    /** La réservation occupe-t-elle (encore) le studio ? */
+    /** La réservation occupe-t-elle (encore) la date/heure de l'événement ? */
     public function holdsSlot(): bool
     {
         return ! in_array($this, [self::Cancelled, self::Expired, self::Refused], true);
