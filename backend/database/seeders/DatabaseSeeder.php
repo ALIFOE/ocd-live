@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->seedPackages();
         $this->seedStudioSlots();
+        $this->call(ActualiteSeeder::class);
         $this->seedAdmin();
     }
 

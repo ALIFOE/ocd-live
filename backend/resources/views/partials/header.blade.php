@@ -14,8 +14,8 @@
                 <div class="col-auto d-none d-lg-block">
                     <div class="header-links">
                         <ul>
-                            <li><a href="{{ route('sermons') }}">Prédications</a></li>
-                            <li><a href="{{ route('giving') }}">Faire un don</a></li>
+                            <li><a href="{{ route('actualites.index') }}">Actualités</a></li>
+                            <li><a href="{{ route('contact') }}">Contact</a></li>
                             <li>
                                 @auth
                                     <a href="{{ route('account') }}">Mon espace</a>

@@ -30,6 +30,7 @@
 
     @stack('intro')
 
+    @include('partials.actualite-alert')
     @include('partials.mobile-menu')
     @include('partials.sidemenu')
     @include('partials.header')

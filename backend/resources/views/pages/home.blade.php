@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('description', 'Église Baptiste SHALOM — Convention Baptiste du Togo, Association AGAPE. Horaires des cultes, prédications, événements et dons à Lomé, Togo.')
+@section('description', 'Église Baptiste SHALOM — Convention Baptiste du Togo, Association AGAPE. Horaires des cultes, prédications, actualités, ministères, événements et dons à Lomé, Togo.')
 
 @section('content')
 
@@ -48,6 +48,7 @@
                             <span class="sec-subtitle2"><i class="fas fa-dove me-2"></i>Bienvenue chez vous</span>
                             <h2 class="sec-title">Une Église qui vous accueille tels que vous êtes</h2>
                             <p class="sec-text">{{ $eglise['presentation'] }}</p>
+                            <p class="sec-text mb-0"><strong>Notre vision :</strong> {{ $eglise['vision'] }}</p>
                         </div>
                         <div class="sh-pastor">
                             <i class="fas fa-user-tie"></i>
@@ -59,7 +60,10 @@
                         </div>
                         <div class="row gx-3 align-items-center gy-3">
                             <div class="col-auto">
-                                <a href="{{ route('concept') }}" class="vs-btn style5">Notre histoire &amp; nos valeurs</a>
+                                <a href="{{ route('concept') }}" class="vs-btn style5">Qui sommes-nous ?</a>
+                            </div>
+                            <div class="col-auto">
+                                <a href="{{ route('formations') }}" class="vs-btn style2">Nos formations</a>
                             </div>
                         </div>
                     </div>
@@ -79,7 +83,7 @@
             <div class="row g-4 justify-content-center">
                 @foreach ($eglise['cultes'] as $culte)
                     <div class="col-md-6 col-xl-3">
-                        <div class="sh-horaire {{ !empty($culte['principal']) ? 'is-main' : '' }}">
+                        <div class="sh-horaire {{ ! empty($culte['principal']) ? 'is-main' : '' }}">
                             <span class="sh-horaire-icon"><i class="{{ $culte['icon'] }}"></i></span>
                             <p class="sh-horaire-day">{{ $culte['jour'] }}</p>
                             <h3 class="sh-horaire-time">{{ $culte['heure'] }}</h3>
@@ -101,15 +105,80 @@
             <div class="title-area text-center">
                 <span class="sec-subtitle2"><i class="fas fa-users me-2"></i>Nos ministères</span>
                 <h2 class="sec-title">Chacun a sa place, chacun a un service</h2>
+                <p class="sec-text mx-auto" style="max-width:680px">Des enfants aux aînés, chaque génération est accompagnée et équipée pour servir.</p>
             </div>
             <div class="row g-4">
                 @foreach ($eglise['ministeres'] as $min)
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-sm-6 col-lg-3">
                         <div class="sh-ministere">
                             <span class="sh-ministere-icon"><i class="{{ $min['icon'] }}"></i></span>
-                            <h3 class="h4">{{ $min['nom'] }}</h3>
-                            <p class="mb-2">{{ $min['texte'] }}</p>
-                            <span class="sh-meta"><i class="fas fa-user me-1"></i>{{ $min['responsable'] }}</span>
+                            <p class="sh-meta mb-1">{{ $min['public'] }}</p>
+                            <h3 class="h4"><a class="text-inherit" href="{{ route('ministere.show', $min['slug']) }}">{{ $min['nom'] }}</a></h3>
+                            <p>{{ $min['texte'] }}</p>
+                            <a href="{{ route('ministere.show', $min['slug']) }}" class="sh-actu-more">Découvrir <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('ministeres') }}" class="vs-btn style5">Tous les ministères</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Groupes de maison (familles de proximité) --}}
+    <section class="space sh-section-soft" data-bg-src="{{ asset('assets/img/bg/cta-bg-3-1.jpg') }}">
+        <div class="container">
+            <div class="row gx-60 align-items-center">
+                <div class="col-lg-6 mb-30 mb-lg-0">
+                    <div class="title-area mb-0">
+                        <span class="sec-subtitle2"><i class="fas fa-home me-2"></i>Groupes de maison</span>
+                        <h2 class="sec-title">Une grande famille, des maisons de paix</h2>
+                        <p class="sec-text">{{ $eglise['groupes']['intro'] }}</p>
+                        <blockquote class="sh-quote">{{ $eglise['groupes']['vision'] }}<cite>{{ $eglise['groupes']['vision_ref'] }}</cite></blockquote>
+                        <a href="{{ route('groupes') }}" class="vs-btn style2">Rejoindre un groupe de maison</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        @foreach (array_slice($eglise['groupes']['formules'], 0, 4) as $formule)
+                            <div class="col-sm-6">
+                                <div class="sh-ministere">
+                                    <span class="sh-ministere-icon"><i class="{{ $formule['icon'] }}"></i></span>
+                                    <h3 class="h5">{{ $formule['nom'] }}</h3>
+                                    <p class="sh-meta mb-1">{{ $formule['public'] }}</p>
+                                    <p class="mb-0">{{ $formule['texte'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Formations --}}
+    <section class="space-top space-extra-bottom">
+        <div class="container">
+            <div class="row align-items-end mb-30">
+                <div class="col-lg-8">
+                    <div class="title-area mb-0">
+                        <span class="sec-subtitle2"><i class="fas fa-user-graduate me-2"></i>Nos formations</span>
+                        <h2 class="sec-title">Grandir dans la connaissance de Christ</h2>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ route('formations') }}" class="vs-btn style5">Toutes les formations</a>
+                </div>
+            </div>
+            <div class="row g-4">
+                @foreach (array_slice($eglise['formations']['parcours'], 0, 3) as $parcours)
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sh-ministere">
+                            <span class="sh-ministere-icon"><i class="{{ $parcours['icon'] }}"></i></span>
+                            <p class="sh-meta mb-1">{{ $parcours['public'] }} · {{ $parcours['duree'] }}</p>
+                            <h3 class="h4">{{ $parcours['nom'] }}</h3>
+                            <p class="mb-0">{{ $parcours['texte'] }}</p>
                         </div>
                     </div>
                 @endforeach
@@ -117,18 +186,85 @@
         </div>
     </section>
 
-    {{-- Prédications récentes --}}
-    <section class="space" id="predications">
+    {{-- Témoignages --}}
+    <section class="space" data-bg-src="{{ asset('assets/img/bg/price-bg-1-1.jpg') }}">
         <div class="container">
-            <div class="row align-items-end mb-30">
-                <div class="col-lg-8">
-                    <div class="title-area mb-0">
-                        <span class="sec-subtitle2"><i class="fas fa-bible me-2"></i>La Parole enseignée</span>
-                        <h2 class="sec-title">Dernières prédications</h2>
+            <div class="title-area text-center">
+                <span class="sec-subtitle2"><i class="fas fa-quote-left me-2"></i>Témoignages</span>
+                <h2 class="sec-title">Ce que Dieu a fait pour nous</h2>
+                <p class="sec-text mx-auto" style="max-width:680px">{{ $eglise['temoignages']['intro'] }}</p>
+            </div>
+            <div class="row g-4">
+                @foreach ($eglise['temoignages']['liste'] as $temoignage)
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sh-temoignage">
+                            <span class="sh-badge-soft mb-3 d-inline-block">{{ $temoignage['categorie'] }}</span>
+                            <h3 class="h4">{{ $temoignage['titre'] }}</h3>
+                            <p>« {{ $temoignage['texte'] }} »</p>
+                            <div class="sh-temoignage-auteur">
+                                <img src="{{ asset($temoignage['image']) }}" alt="{{ $temoignage['nom'] }}" loading="lazy">
+                                <div>
+                                    <strong>{{ $temoignage['nom'] }}</strong>
+                                    <span>{{ $temoignage['role'] }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('temoignages') }}" class="vs-btn style5">Tous les témoignages</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Actualités --}}
+    @if ($actualites->isNotEmpty())
+        <section class="space-top space-extra-bottom" id="actualites">
+            <div class="container">
+                <div class="row align-items-end mb-30">
+                    <div class="col-lg-8">
+                        <div class="title-area mb-0">
+                            <span class="sec-subtitle2"><i class="fas fa-newspaper me-2"></i>Actualités</span>
+                            <h2 class="sec-title">Les nouvelles de l’église</h2>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="{{ route('actualites.index') }}" class="vs-btn style5">Toutes les actualités</a>
                     </div>
                 </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('sermons') }}" class="vs-btn style5">Toutes les prédications</a>
+                <div class="row g-4">
+                    @foreach ($actualites as $actualite)
+                        <div class="col-md-6 col-lg-4">
+                            @include('partials.actu-card', ['actualite' => $actualite])
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- Espace médias & prédications --}}
+    <section class="space" id="predications" data-bg-src="{{ asset('assets/img/bg/bg-pod-3-1.jpg') }}">
+        <div class="container">
+            <div class="row gx-60 align-items-center mb-40">
+                <div class="col-lg-7">
+                    <div class="title-area mb-0">
+                        <span class="sec-subtitle2"><i class="fas fa-microphone me-2"></i>Espace médias &amp; prédications</span>
+                        <h2 class="sec-title">La Parole enseignée, où que vous soyez</h2>
+                        <p class="sec-text">{{ $eglise['medias']['intro'] }}</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ route('medias') }}" class="vs-btn style2"><i class="fas fa-broadcast-tower me-1"></i>Espace médias</a>
+                            <a href="{{ route('sermons') }}" class="vs-btn style5">Toutes les prédications</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="sh-card">
+                        <h3 class="h5 mb-2"><i class="fas fa-broadcast-tower me-2"></i>{{ $eglise['medias']['direct']['titre'] }}</h3>
+                        <p class="sh-meta mb-1"><i class="fas fa-clock me-1"></i>{{ $eglise['medias']['direct']['horaire'] }}</p>
+                        <p class="mb-0">{{ $eglise['medias']['direct']['texte'] }}</p>
+                    </div>
                 </div>
             </div>
             <div class="row g-4">
@@ -188,6 +324,33 @@
             <div class="text-center mt-4">
                 <a href="{{ route('pricing') }}" class="vs-btn style5">Tous les événements</a>
                 <a href="{{ route('booking.wizard') }}" class="vs-btn style2 ms-2">S’inscrire</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Nos églises / adresses --}}
+    <section class="space-top space-extra-bottom">
+        <div class="container">
+            <div class="title-area text-center">
+                <span class="sec-subtitle2"><i class="fas fa-map-marker-alt me-2"></i>Nos églises</span>
+                <h2 class="sec-title">Une famille, plusieurs adresses</h2>
+                <p class="sec-text mx-auto" style="max-width:700px">{{ $eglise['nos_eglises']['intro'] }}</p>
+            </div>
+            <div class="row g-4">
+                @foreach (array_slice($eglise['nos_eglises']['liste'], 0, 3) as $egliseLieu)
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sh-eglise {{ ! empty($egliseLieu['principal']) ? 'is-main' : '' }}">
+                            <span class="sh-eglise-type">{{ $egliseLieu['type'] }}</span>
+                            <h3 class="h4">{{ $egliseLieu['nom'] }}</h3>
+                            <p class="sh-meta mb-2"><i class="fas fa-map-marker-alt me-1"></i>{{ $egliseLieu['adresse'] }}</p>
+                            <p class="mb-2"><i class="fas fa-clock me-1"></i>{{ $egliseLieu['cultes'] }}</p>
+                            <p class="sh-meta mb-0"><i class="fas fa-user-tie me-1"></i>{{ $egliseLieu['responsable'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('churches') }}" class="vs-btn style5">Toutes nos adresses</a>
             </div>
         </div>
     </section>

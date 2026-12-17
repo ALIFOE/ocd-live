@@ -6,12 +6,14 @@ avec paiement Mobile Money.
 
 Ce dépôt contient **un seul backend Laravel** qui sert à la fois :
 
-- le **site public** (thème Audicast adapté, Blade + Bootstrap) : accueil, Notre église, Événements,
-  Prédications, Dons, FAQ, Contact, Conditions générales, Confidentialité ;
+- le **site public** (thème Audicast adapté, Blade + Bootstrap) : accueil, Qui sommes-nous ?,
+  Nos églises, Nos ministères (une page par ministère), Groupes de maison, Formations, Témoignages,
+  Servir, C.S.A. (signalement des abus), **Actualités**, Espace médias, Prédications, Événements,
+  Dons, FAQ, Contact, Conditions générales, Confidentialité ;
 - le **parcours d’inscription** (`/inscription`) : choix de la participation (sur place / en ligne),
   de la date, de la formule, puis coordonnées ; suivi sans compte via `/inscription/{référence}` ;
 - l’**administration** (Filament) pour l’équipe de l’église : inscriptions, paiements, formules,
-  horaires des événements, églises locales & groupes, messages de contact ;
+  horaires des événements, **actualités** (publication, mise à la une, image), églises locales & groupes, messages de contact ;
 - l’**API v1** (`/api/v1`) consommée par le site **et** par la future application mobile.
 
 ```
@@ -42,10 +44,17 @@ signalent les informations à fournir par l’église :
 |---|---|
 | `pasteur`, `equipe` | nom du pasteur, titre, membres de l’équipe et responsables |
 | `ministeres` | responsables de chaque ministère (et jours de réunion si besoin) |
+| `groupes` | coordinateur et horaires des groupes de maison |
+| `formations`, `nos_eglises`, `servir`, `signalement` | informations pratiques, adresses, contacts C.S.A. |
+| `temoignages` | témoignages réels (avec l’accord des personnes citées) |
 | `predications` | nom du prédicateur et liens YouTube / audio réels |
 | `evenements` | dates, lieux, horaires et conditions d’entrée réels |
 | `dons` | numéros T-Money / Flooz, IBAN et régime fiscal |
 | `contact` | adresse exacte, quartier, téléphone, WhatsApp, e-mail, réseaux sociaux |
+
+Les **actualités** ne sont pas dans `config/eglise.php` : elles se gèrent dans l’administration
+(*Contenus › Actualités*) — titre, rubrique, résumé, contenu, image de couverture, date de publication,
+article « à la une » (affiché dans le bandeau en haut du site) et statut publié/brouillon.
 
 Compléter aussi `backend/.env` : `OCD_CONTACT_*`, `OCD_ADMIN_EMAIL`, `OCD_MOMO_*` et `OCD_SOCIAL_*`
 (les numéros Mobile Money affichés sur le site viennent de `OCD_MOMO_*`).
@@ -68,7 +77,7 @@ cd backend
 composer install
 cp .env.example .env            # renseigner DB_PASSWORD, puis les numéros, e-mails…
 php artisan key:generate
-php artisan migrate --seed      # formules, horaires, compte admin (mot de passe affiché)
+php artisan migrate --seed      # formules, horaires, actualités de démonstration, compte admin (mot de passe affiché)
 php artisan db:seed --class=DemoSeeder   # facultatif : inscriptions de démonstration
 php artisan serve
 ```
@@ -87,7 +96,7 @@ sont journalisés tant que `WHATSAPP_ENABLED=false`.
 
 | Bloc | Contenu |
 |---|---|
-| Site public | Accueil, Notre église, Événements, Prédications, Dons, FAQ, Contact, pages légales |
+| Site public | Accueil, Qui sommes-nous ?, Nos églises, Nos ministères (8 pages), Groupes de maison, Formations, Témoignages, Servir, C.S.A., Actualités (liste + article), Espace médias, Prédications, Événements, Dons, FAQ, Contact, pages légales |
 | S’inscrire | Formulaire en étapes : participation (sur place / en ligne), date et heure (places libres en temps réel), formule, précisions et coordonnées |
 | Bloquer | Place bloquée 10 min pendant le paiement ; **zéro double inscription** (verrou + index unique + contrainte PostgreSQL) |
 | Payer | T-Money / Flooz en mode manuel (référence vérifiée par l’équipe), CinetPay prêt à activer, webhooks signés et idempotents |
@@ -95,7 +104,7 @@ sont journalisés tant que `WHATSAPP_ENABLED=false`.
 | Notifier | E-mail + WhatsApp + cloche de l’administration ; rappels J-3, J-1, H-2 ; fichier agenda (.ics) |
 | Suivre | Page de suivi sans compte (`/inscription/{référence}`), checklist, test de connexion caméra/micro/débit pour la participation en ligne |
 | Espace membre | Connexion par code e-mail (sans mot de passe), mes inscriptions, crédits d’inscription, mon église locale / groupe |
-| Administration | Tableau de bord, inscriptions, paiements, formules, horaires hebdomadaires, fermetures, participants, messages |
+| Administration | Tableau de bord, inscriptions, paiements, formules, horaires hebdomadaires, fermetures, participants, messages, **actualités** |
 | Mesurer | Journal d’événements (clics Appeler / WhatsApp, étapes du parcours) pour le futur fil « Découvrir » |
 
 ## Points à fournir par l’église

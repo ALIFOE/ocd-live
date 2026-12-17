@@ -47,7 +47,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->font('Montserrat')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->navigationGroups(['Inscriptions', 'Catalogue', 'Horaires', 'Participants'])
+            ->navigationGroups(['Contenus', 'Inscriptions', 'Catalogue', 'Horaires', 'Participants'])
             ->navigationItems([
                 NavigationItem::make('Voir le site')
                     ->url('/', shouldOpenInNewTab: true)

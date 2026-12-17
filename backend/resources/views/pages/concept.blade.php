@@ -1,10 +1,10 @@
 @extends('layouts.site')
 
-@section('title', 'Notre église')
+@section('title', 'Qui sommes-nous ?')
 @section('description', 'Découvrez l’Église Baptiste SHALOM, membre de la Convention Baptiste du Togo et de l’Association AGAPE : notre histoire, notre vision, nos valeurs et notre équipe.')
 
 @section('content')
-    @include('partials.page-header', ['title' => 'Notre église', 'crumb' => 'Notre église'])
+    @include('partials.page-header', ['title' => 'Qui sommes-nous ?', 'crumb' => 'Notre identité'])
 
     {{-- Présentation --}}
     <section class="space-top space-extra-bottom" data-bg-src="{{ asset('assets/img/bg/ab-bg-2-1.png') }}">
@@ -39,6 +39,66 @@
                                 <a href="{{ route('sermons') }}" class="watch-btn"><span class="play-btn"><i class="fal fa-microphone"></i></span> <span class="btn-text">Écouter les prédications</span></a>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Vision & mission --}}
+    <section class="space" data-bg-src="{{ asset('assets/img/bg/price-bg-1-1.jpg') }}">
+        <div class="container">
+            <div class="title-area text-center">
+                <span class="sec-subtitle2"><i class="fas fa-bullseye me-2"></i>Notre vision &amp; notre mission</span>
+                <h2 class="sec-title">Ce que Dieu nous appelle à être et à faire</h2>
+            </div>
+            <div class="sh-vision-box mb-40">
+                <i class="fas fa-quote-left"></i>
+                <p class="mb-0">{{ $eglise['vision'] }}</p>
+            </div>
+            <p class="sec-text text-center mx-auto mb-40" style="max-width:760px">{{ $eglise['mission']['texte'] }}</p>
+            <div class="row g-4">
+                @foreach ($eglise['mission']['axes'] as $axe)
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="sh-ministere">
+                            <span class="sh-ministere-icon"><i class="{{ $axe['icon'] }}"></i></span>
+                            <h3 class="h4">{{ $axe['titre'] }}</h3>
+                            <p class="mb-0">{{ $axe['texte'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Histoire & affiliations --}}
+    <section class="space-top space-extra-bottom">
+        <div class="container">
+            <div class="row gx-60">
+                <div class="col-lg-6 mb-40 mb-lg-0">
+                    <div class="title-area">
+                        <span class="sec-subtitle2"><i class="fas fa-history me-2"></i>Notre histoire</span>
+                        <h2 class="sec-title">Une œuvre que Dieu a commencée</h2>
+                    </div>
+                    @foreach ($eglise['histoire'] as $paragraphe)
+                        <p class="sec-text">{{ $paragraphe }}</p>
+                    @endforeach
+                </div>
+                <div class="col-lg-6">
+                    <div class="title-area">
+                        <span class="sec-subtitle2"><i class="fas fa-handshake me-2"></i>Nos affiliations</span>
+                        <h2 class="sec-title">En communion avec d’autres</h2>
+                    </div>
+                    <div class="row g-4">
+                        @foreach ($eglise['affiliations'] as $affiliation)
+                            <div class="col-sm-6">
+                                <div class="sh-card">
+                                    <span class="sh-badge-soft mb-2 d-inline-block">{{ $affiliation['role'] }}</span>
+                                    <h3 class="h5">{{ $affiliation['nom'] }}</h3>
+                                    <p class="mb-0">{{ $affiliation['texte'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -124,7 +184,7 @@
             <div class="row g-4 justify-content-center">
                 @foreach ($eglise['cultes'] as $culte)
                     <div class="col-md-6 col-xl-3">
-                        <div class="sh-horaire {{ !empty($culte['principal']) ? 'is-main' : '' }}">
+                        <div class="sh-horaire {{ ! empty($culte['principal']) ? 'is-main' : '' }}">
                             <span class="sh-horaire-icon"><i class="{{ $culte['icon'] }}"></i></span>
                             <p class="sh-horaire-day">{{ $culte['jour'] }}</p>
                             <h3 class="sh-horaire-time">{{ $culte['heure'] }}</h3>
@@ -138,11 +198,18 @@
     </section>
 
     {{-- Équipe --}}
-    <section class="space-top space-extra-bottom">
+    <section class="space-top space-extra-bottom" id="equipe">
         <div class="container">
             <div class="title-area text-center">
-                <span class="sec-subtitle2"><i class="fas fa-users me-2"></i>L’équipe</span>
+                <span class="sec-subtitle2"><i class="fas fa-users me-2"></i>Pasteur &amp; équipe</span>
                 <h2 class="sec-title">Ceux qui portent le service</h2>
+            </div>
+            <div class="sh-pastor mb-40">
+                <i class="fas fa-user-tie"></i>
+                <div>
+                    <strong>{{ $eglise['pasteur']['nom'] }} — {{ $eglise['pasteur']['titre'] }}</strong>
+                    <p class="mb-0">« {{ $eglise['pasteur']['mot'] }} »</p>
+                </div>
             </div>
             <div class="row g-4 justify-content-center">
                 @foreach ($eglise['equipe'] as $membre)
